@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두려워하지 말라, 깨어 있으라 — 바른믿음교회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1622;--navy2:#0F1D2E;--gold:#C9A84C;--gold-l:#E8C96A;--gold-p:#F0DFAA;--sky:#6BAED6;--sky-l:#9ECAE1;--sky-p:#DEEBF7;--sage:#7A9E7E;--cream:#F5EDD6;--border:rgba(201,168,76,0.14);--font-s:'Noto Serif KR',serif;--font-c:'Cinzel',serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:var(--font-s);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.4}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,22,34,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-s);font-size:17px;font-weight:700;letter-spacing:4px}
+.nav-back{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--cream);opacity:.5;text-transform:uppercase;padding:8px 16px;border:1px solid var(--border);border-radius:2px;transition:all .3s}
+.nav-back:hover{opacity:.9}
+
+/* HERO */
+.hero{padding:70px 32px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(107,174,214,.08) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:6px 18px;border-radius:20px;text-transform:uppercase;margin-bottom:28px;background:rgba(107,174,214,.1);border:1px solid rgba(107,174,214,.25);color:var(--sky)}
+.hero-title{font-family:var(--font-s);font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.5;color:var(--cream);margin-bottom:16px}
+.hero-subtitle{font-size:14px;font-weight:300;color:var(--gold-p);opacity:.7;line-height:2;margin-bottom:36px}
+.hero-verse-block{max-width:620px;margin:0 auto;padding:28px 36px;background:rgba(107,174,214,.06);border:1px solid rgba(107,174,214,.18);border-radius:12px}
+.hero-verse{font-style:italic;font-size:16px;line-height:2.1;color:var(--sky-p);opacity:.9;margin-bottom:12px}
+.hero-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sky);opacity:.7;text-transform:uppercase}
+
+/* CONTENT */
+.content{max-width:760px;margin:0 auto;padding:0 32px 80px}
+
+/* SECTION */
+.section{margin-bottom:56px}
+.section-num{font-family:var(--font-c);font-size:10px;letter-spacing:4px;color:var(--sky);opacity:.6;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:var(--font-s);font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.6}
+.section-verse{font-style:italic;font-size:13px;color:var(--sky-p);opacity:.75;margin-bottom:22px;line-height:2;padding-left:16px;border-left:2px solid rgba(107,174,214,.3)}
+.section-body{font-size:15px;font-weight:300;line-height:2.6;color:var(--cream);opacity:.82}
+.section-body p{margin-bottom:18px}
+.section-body p:last-child{margin-bottom:0}
+
+/* STORY BOX */
+.story-box{background:rgba(107,174,214,.06);border:1px solid rgba(107,174,214,.18);border-radius:10px;padding:24px 28px;margin:24px 0;position:relative}
+.story-box::before{content:'✦';position:absolute;top:-10px;left:24px;background:var(--navy);padding:0 8px;font-size:12px;color:var(--sky);opacity:.6}
+.story-text{font-size:14px;font-style:italic;line-height:2.4;color:var(--cream);opacity:.75}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(107,174,214,.2),transparent);margin:48px 0}
+
+/* DECISION BOX */
+.decision-box{background:rgba(107,174,214,.08);border:1px solid rgba(107,174,214,.22);border-radius:12px;padding:32px;text-align:center;margin-bottom:48px}
+.decision-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sky);opacity:.7;text-transform:uppercase;margin-bottom:16px}
+.decision-text{font-size:16px;font-weight:400;line-height:2.2;color:var(--cream);opacity:.85}
+
+/* CLOSING VERSE */
+.closing-verse{text-align:center;padding:36px 24px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;margin-bottom:48px}
+.closing-quote{font-style:italic;font-size:17px;line-height:2.2;color:var(--gold-p);opacity:.9;margin-bottom:12px}
+.closing-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.6;text-transform:uppercase}
+
+/* FOOTER-AMEN */
+.footer-amen{text-align:center;font-family:var(--font-c);font-size:11px;letter-spacing:5px;color:var(--cream);opacity:.3;text-transform:uppercase;margin-bottom:48px}
+
+/* AUDIO */
+.audio-wrap{background:rgba(107,174,214,.06);border:1px solid rgba(107,174,214,.2);border-radius:12px;padding:28px;text-align:center;margin-bottom:48px}
+.audio-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sky);opacity:.6;text-transform:uppercase;margin-bottom:16px}
+audio{width:100%;max-width:500px;border-radius:8px;outline:none}
+
+/* FOOTER NAV */
+.footer-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:48px}
+.fn-btn{font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:12px 24px;border:1px solid var(--border);border-radius:4px;color:var(--cream);opacity:.5;text-transform:uppercase;transition:all .3s}
+.fn-btn:hover{opacity:.9;border-color:rgba(107,174,214,.4)}
+.fn-btn.primary{background:rgba(107,174,214,.1);border-color:rgba(107,174,214,.3);color:var(--sky);opacity:.9}
+
+@media(max-width:600px){
+  .nav{padding:0 16px}.hero{padding:50px 16px 36px}.content{padding:0 16px 60px}
+  .hero-verse-block{padding:20px}.section-body{font-size:14px}.story-box{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">✝ 바른믿음교회</div>
+  <a href="/sermons.html" class="nav-back">← 말씀 목록</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">☀️ 주일 아침 · 2026년 12월 6일 주일</div>
+  <h1 class="hero-title">두려워하지 말라, 깨어 있으라</h1>
+  <p class="hero-subtitle">마태복음 24장 — 종말의 징조와 대림절 말씀, 무너지는 세상 한가운데서도 주님을 붙들고 깨어 충성하는 삶</p>
+  <div class="hero-verse-block">
+    <p class="hero-verse">"그러므로 깨어 있으라 어느 날에 너희 주가 임할는지 너희가 알지 못함이니라"</p>
+    <p class="hero-ref">마태복음 24:42</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- 1부 -->
+  <div class="section">
+    <p class="section-num">Part 01</p>
+    <h2 class="section-title">두려워하지 말라</h2>
+    <p class="section-verse">"난리와 난리 소문을 듣겠으나 너희는 삼가 두려워하지 말라 이런 일이 있어야 하되 아직 끝은 아니니라" — 마태복음 24:6</p>
+    <div class="section-body">
+      <p>예수님은 무너지는 성전을 가리키며 말씀하십니다. 난리가 올 것이고, 기근이 올 것이고, 지진이 올 것이라고. 그러나 그 말씀 뒤에 이어지는 첫 마디는 명령입니다. <strong>두려워하지 말라.</strong></p>
+      <p>두려워하지 말라는 것은 두렵지 않다는 뜻이 아닙니다. 두려운 그 현실 한가운데서도 하나님이 다스리고 계신다는 고백입니다. 역사는 흘러가는 것이 아니라 하나님의 섭리 안에서 목적을 향해 나아가고 있습니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">바닷가에 태풍이 몰아치던 밤, 아버지가 두려움에 떠는 어린 아들을 품에 꼭 안았습니다.<br><br>
+      "이 바람은 아빠가 다 아는 바람이란다. 이 바람이 지나가면 아침이 온단다."<br><br>
+      아이는 아버지의 말을 들으며 떨기를 멈추었습니다. 바람은 여전히 세차게 불고 있었지만, 아이는 잠이 들었습니다.</p>
+    </div>
+    <div class="section-body">
+      <p>하나님은 이 세상의 모든 바람을 아십니다. 그분이 역사의 주인이십니다. 무너지는 것들 사이에서 우리가 붙들어야 할 것은 뉴스가 아니라 주님의 말씀입니다. <em>두려워하지 말라.</em></p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 2부 -->
+  <div class="section">
+    <p class="section-num">Part 02</p>
+    <h2 class="section-title">끝까지 사랑하신 주님을 붙들라</h2>
+    <p class="section-verse">"불법이 성하므로 많은 사람의 사랑이 식어지리라 그러나 끝까지 견디는 자는 구원을 얻으리라" — 마태복음 24:12–13</p>
+    <div class="section-body">
+      <p>종말의 징조 중 하나는 사랑이 식는 것입니다. 가족이 멀어지고, 이웃이 낯설어지고, 공동체가 흩어집니다. 예수님은 그것을 보시면서 말씀하십니다. 끝까지 견디는 자는 구원을 얻을 것이라고.</p>
+      <p>그 '끝까지'의 근거는 무엇입니까? 요한복음 13장 1절입니다. <em>"자기 세상에 있는 사람들을 사랑하시되 끝까지 사랑하시니라."</em> 주님이 먼저 끝까지 사랑하셨기 때문에 우리도 끝까지 견딜 수 있습니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">폭풍이 몰아치는 밤, 등대지기는 불을 끄지 않았습니다. 오히려 더 환하게 불을 밝혔습니다.<br><br>
+      그에게 누군가 물었습니다. "이런 밤엔 배도 없을 텐데 왜 불을 켜십니까?"<br><br>
+      등대지기가 답했습니다. "바로 이런 밤이기 때문에 불을 꺼서는 안 됩니다."</p>
+    </div>
+    <div class="section-body">
+      <p>세상의 사랑이 식어갈수록, 우리는 더 환한 등대가 되어야 합니다. 주님이 먼저 사랑하셨습니다. 십자가 위에서, 가장 어두운 그 자리에서, 끝까지 사랑하셨습니다. 그 사랑이 우리를 붙들고 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 3부 -->
+  <div class="section">
+    <p class="section-num">Part 03</p>
+    <h2 class="section-title">깨어 충성하라</h2>
+    <p class="section-verse">"그러므로 깨어 있으라 어느 날에 너희 주가 임할는지 너희가 알지 못함이니라" — 마태복음 24:42</p>
+    <div class="section-body">
+      <p>주님은 말씀하십니다. 충성되고 지혜 있는 종이 되라고. 주인이 올 때에 그가 하는 일을 하고 있는 종은 복이 있다고 하십니다. 마태복음 24장 45-46절입니다.</p>
+      <p>깨어 있다는 것은 아무것도 하지 않고 기다리는 것이 아닙니다. 주인이 맡긴 일을 성실하게 감당하며 기다리는 것입니다. 사랑이 식어가는 이 시대에, 우리에게 맡겨진 한 사람을 사랑하는 것. 그것이 깨어 있음입니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">군대 간 아들을 기다리는 어머니는 매일 아들의 방을 청소했습니다.<br><br>
+      이웃이 물었습니다. "아들이 아직 오려면 멀었는데 왜 매일 청소하세요?"<br><br>
+      어머니가 답했습니다. "언제 올지 모르니까 매일 하는 거지요."</p>
+    </div>
+    <div class="section-body">
+      <p>주님이 오실 날을 우리는 알지 못합니다. 그러나 우리는 압니다. 그분이 반드시 오신다는 것을. 그 확신 위에서 오늘을 살아갑니다. 매일 방을 청소하는 어머니처럼, 주님이 오실 그날을 준비하며, 지금 여기서 맡겨진 삶에 충성합니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 결단 -->
+  <div class="decision-box">
+    <p class="decision-label">✦ 이번 주 결단</p>
+    <p class="decision-text">마음이 식어버린 관계 하나를 떠올리십시오.<br>그 사람을 위해 날마다 기도하며,<br>따뜻한 말 한마디를 먼저 건네십시오.</p>
+  </div>
+
+  <!-- 마무리 말씀 -->
+  <div class="closing-verse">
+    <p class="closing-quote">"천지는 없어지겠으나 내 말은 없어지지 아니하리라"</p>
+    <p class="closing-ref">마태복음 24:35</p>
+  </div>
+
+  <p class="footer-amen">Slowly · Righteously · Together · Amen</p>
+
+  <!-- 오디오 -->
+  <div class="audio-wrap">
+    <p class="audio-label">🎵 설교 듣기</p>
+    <audio id="audio" src="2026_12_06.mp3" preload="auto" controls></audio>
+  </div>
+
+  <!-- 하단 네비 -->
+  <div class="footer-nav">
+    <a href="/sermon-74.html" class="fn-btn">← 이전 말씀</a>
+    <a href="/worship.html" class="fn-btn primary">✝ 10분 예배</a>
+    <a href="/sermons.html" class="fn-btn">말씀 목록 →</a>
+  </div>
+
+</div>
+</body>
+</html>
