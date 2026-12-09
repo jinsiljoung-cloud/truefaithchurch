@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아버지라고 부를 때 — 바른믿음교회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1622;--navy2:#0F1D2E;--gold:#C9A84C;--gold-l:#E8C96A;--gold-p:#F0DFAA;--sage:#7A9E7E;--sage-l:#9FC9A3;--sage-p:#D4EDD6;--cream:#F5EDD6;--border:rgba(201,168,76,0.14);--font-s:'Noto Serif KR',serif;--font-c:'Cinzel',serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:var(--font-s);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.4}
+a{color:inherit;text-decoration:none}
+
+.nav{position:sticky;top:0;z-index:200;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,22,34,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-s);font-size:17px;font-weight:700;letter-spacing:4px}
+.nav-back{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--cream);opacity:.5;text-transform:uppercase;padding:8px 16px;border:1px solid var(--border);border-radius:2px;transition:all .3s}
+.nav-back:hover{opacity:.9}
+
+.hero{padding:70px 32px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(122,158,126,.08) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:6px 18px;border-radius:20px;text-transform:uppercase;margin-bottom:28px;background:rgba(122,158,126,.1);border:1px solid rgba(122,158,126,.25);color:var(--sage)}
+.hero-title{font-family:var(--font-s);font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.5;color:var(--cream);margin-bottom:16px}
+.hero-subtitle{font-size:14px;font-weight:300;color:var(--gold-p);opacity:.7;line-height:2;margin-bottom:36px}
+.hero-verse-block{max-width:620px;margin:0 auto;padding:28px 36px;background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:12px}
+.hero-verse{font-style:italic;font-size:16px;line-height:2.1;color:var(--sage-p);opacity:.9;margin-bottom:12px}
+.hero-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase}
+
+.content{max-width:760px;margin:0 auto;padding:0 32px 80px}
+
+.section{margin-bottom:56px}
+.section-num{font-family:var(--font-c);font-size:10px;letter-spacing:4px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:var(--font-s);font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.6}
+.section-verse{font-style:italic;font-size:13px;color:var(--sage-p);opacity:.75;margin-bottom:22px;line-height:2;padding-left:16px;border-left:2px solid rgba(122,158,126,.3)}
+.section-body{font-size:15px;font-weight:300;line-height:2.6;color:var(--cream);opacity:.82}
+.section-body p{margin-bottom:18px}
+.section-body p:last-child{margin-bottom:0}
+
+.story-box{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:10px;padding:24px 28px;margin:24px 0;position:relative}
+.story-box::before{content:'✦';position:absolute;top:-10px;left:24px;background:var(--navy);padding:0 8px;font-size:12px;color:var(--sage);opacity:.6}
+.story-text{font-size:14px;font-style:italic;line-height:2.4;color:var(--cream);opacity:.75}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(122,158,126,.2),transparent);margin:48px 0}
+
+.decision-box{background:rgba(122,158,126,.08);border:1px solid rgba(122,158,126,.22);border-radius:12px;padding:32px;text-align:center;margin-bottom:48px}
+.decision-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase;margin-bottom:16px}
+.decision-text{font-size:16px;font-weight:400;line-height:2.2;color:var(--cream);opacity:.85}
+
+.closing-verse{text-align:center;padding:36px 24px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;margin-bottom:48px}
+.closing-quote{font-style:italic;font-size:17px;line-height:2.2;color:var(--gold-p);opacity:.9;margin-bottom:12px}
+.closing-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.6;text-transform:uppercase}
+
+.footer-amen{text-align:center;font-family:var(--font-c);font-size:11px;letter-spacing:5px;color:var(--cream);opacity:.3;text-transform:uppercase;margin-bottom:48px}
+
+.audio-wrap{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.2);border-radius:12px;padding:28px;text-align:center;margin-bottom:48px}
+.audio-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:16px}
+audio{width:100%;max-width:500px;border-radius:8px;outline:none}
+
+.footer-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:48px}
+.fn-btn{font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:12px 24px;border:1px solid var(--border);border-radius:4px;color:var(--cream);opacity:.5;text-transform:uppercase;transition:all .3s}
+.fn-btn:hover{opacity:.9;border-color:rgba(122,158,126,.4)}
+.fn-btn.primary{background:rgba(122,158,126,.1);border-color:rgba(122,158,126,.3);color:var(--sage);opacity:.9}
+
+@media(max-width:600px){
+  .nav{padding:0 16px}.hero{padding:50px 16px 36px}.content{padding:0 16px 60px}
+  .hero-verse-block{padding:20px}.section-body{font-size:14px}.story-box{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">✝ 바른믿음교회</div>
+  <a href="/sermons.html" class="nav-back">← 말씀 목록</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">🌙 수요 저녁 · 2026년 12월 9일 수요일</div>
+  <h1 class="hero-title">아버지라고 부를 때</h1>
+  <p class="hero-subtitle">마태복음 6장 주기도문 — 기도가 막막한 우리에게 예수님이 직접 손을 잡고 가르쳐 주신 기도의 길</p>
+  <div class="hero-verse-block">
+    <p class="hero-verse">"그러므로 너희는 이렇게 기도하라 하늘에 계신 우리 아버지여 이름이 거룩히 여김을 받으시오며"</p>
+    <p class="hero-ref">마태복음 6:9</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- 1부 -->
+  <div class="section">
+    <p class="section-num">Part 01</p>
+    <h2 class="section-title">아버지라고 부를 수 있는 이유</h2>
+    <p class="section-verse">"너희가 아들이므로 하나님이 그 아들의 영을 우리 마음 가운데 보내사 아빠 아버지라 부르게 하셨느니라" — 갈라디아서 4:6</p>
+    <div class="section-body">
+      <p>주기도문은 거창한 말로 시작하지 않습니다. 단 두 마디, <strong>우리 아버지여.</strong> 그런데 이 두 마디가 얼마나 놀라운 말인지 아십니까?</p>
+      <p>구약의 이스라엘 백성은 하나님의 이름조차 함부로 부르지 못했습니다. 시내산에 하나님이 강림하셨을 때 백성들은 떨며 멀리 서 있었습니다. 그런 하나님을 향해 예수님은 이제 아버지라고 부르라고 하십니다.</p>
+      <p>어떻게 이것이 가능합니까? 오직 예수 그리스도 때문입니다. 그 예수님이 십자가에서 우리 죄를 대신 지시고, 우리를 하나님의 자녀로 입양시켜 주셨습니다. 우리가 아버지라고 부르는 그 한마디 안에는 예수님의 십자가가 담겨 있습니다.</p>
+      <p>또 하나, 주님은 나의 아버지가 아니라 <em>우리</em> 아버지라고 가르치셨습니다. 골방에서 혼자 기도할 때에도 우리 아버지입니다. 같은 아버지를 부르는 형제자매들이 있고, 그리스도 안에서 한 가족이 된 교회가 있습니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어린 시절 아버지에게 사랑받지 못하고 자란 성도님이 계셨습니다. 그분에게 아버지라는 단어는 오랫동안 마음을 굳게 만드는 말이었습니다.<br><br>
+      그런데 어느 날 십자가 앞에서 기도하다가 깨달았답니다.<br><br>
+      <em>"나를 위해 아들까지 내어주신 분이 바로 하나님 아버지시구나. 내가 알던 아버지와는 전혀 다른 아버지가 계시는구나."</em><br><br>
+      그날 그분은 처음으로 눈물을 흘리며 아버지라고 불렀다고 하셨습니다.</p>
+    </div>
+    <div class="section-body">
+      <p>기도가 막막하고 하나님이 멀게만 느껴지는 분이 계십니까? 그저 아버지라고 부르는 것으로 시작하십시오. 구하기 전에 이미 우리에게 무엇이 필요한지 아시는 아버지, 그 아버지 앞에 자녀로 나아가는 것, 거기서부터 모든 기도가 시작됩니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 2부 -->
+  <div class="section">
+    <p class="section-num">Part 02</p>
+    <h2 class="section-title">아버지의 이름과 나라와 뜻을 먼저</h2>
+    <p class="section-verse">"이름이 거룩히 여김을 받으시오며 나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다" — 마태복음 6:9–10</p>
+    <div class="section-body">
+      <p>우리는 보통 기도할 때 내 문제부터 꺼내 놓습니다. 내 건강, 내 자녀, 내 일터, 내 형편을 먼저 아룁니다. 그런데 주님은 기도의 방향을 바꾸어 놓으십니다. 내가 앉아 있던 그 중심 자리에 아버지를 먼저 모시라고 하십니다.</p>
+      <p>이름이 거룩히 여김을 받는다는 것은 하나님이 하나님으로 높임을 받으시는 것입니다. 나라가 임한다는 것은 하나님의 다스림이 내 삶에 이루어지는 것입니다. 뜻이 이루어진다는 것은 내 계획보다 아버지의 계획이 앞서는 것입니다. 이 세 가지 간구는 결국 하나의 고백입니다. <em>"하나님, 제 인생의 주인은 제가 아니라 아버지이십니다."</em></p>
+      <p>이 기도를 가장 온전하게 드리신 분이 누구입니까? 이 기도를 가르쳐 주신 예수님 자신이십니다. 겟세마네 동산에서 십자가를 앞두고 고뇌하며 기도하셨습니다. <em>"내 아버지여, 나의 원대로 마시옵고 아버지의 원대로 하옵소서."</em> 가장 처절하게, 그러나 가장 아름답게 드려진 기도였습니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">한 집사님이 오랫동안 사업이 잘되게 해 달라고만 기도하셨답니다. 어려움이 계속되자 어느 날 기도를 바꾸셨습니다.<br><br>
+      <em>"하나님, 제 사업보다 하나님의 뜻이 이루어지게 해 주십시오."</em><br><br>
+      그날부터 형편이 단번에 바뀐 것은 아니었지만, 마음이 먼저 바뀌었다고 하셨습니다. 불안이 평안으로, 원망이 감사로 바뀌었다고 하셨습니다.<br><br>
+      기도의 순서가 바뀌니 인생의 중심이 바뀐 것입니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 3부 -->
+  <div class="section">
+    <p class="section-num">Part 03</p>
+    <h2 class="section-title">오늘의 양식을 구하라</h2>
+    <p class="section-verse">"오늘 우리에게 일용할 양식을 주시옵고" — 마태복음 6:11</p>
+    <div class="section-body">
+      <p>아버지의 이름과 나라와 뜻을 먼저 구한 다음에야 주님은 우리의 필요를 구하라고 하십니다. 하나님은 우리의 필요를 외면하시는 분이 아닙니다. 다만 순서가 있습니다. 먼저 그의 나라와 의를 구하면 이 모든 것을 더하시겠다고 약속하셨습니다. 마태복음 6장 33절입니다.</p>
+      <p>일용할 양식이라는 말씀을 기억하십시오. 주님은 한 달 치, 일 년 치를 한꺼번에 구하라고 하지 않으셨습니다. 오늘의 양식을 구하라고 하셨습니다. 내일의 염려를 오늘 미리 끌어안지 말고, 오늘 주신 은혜에 감사하며 사는 것이 주기도문을 살아내는 삶입니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어느 권사님은 매일 아침 식탁에서 밥 한 공기를 앞에 두고 이렇게 기도하신답니다.<br><br>
+      <em>"하나님 아버지, 오늘도 일용할 양식을 주셨으니 오늘 하루도 아버지의 뜻대로 살게 해 주십시오."</em><br><br>
+      그 짧은 기도가 수십 년을 이어 오면서 권사님의 얼굴에는 늘 감사가 넘친다고 합니다.</p>
+    </div>
+    <div class="section-body">
+      <p>거창하지 않아도 됩니다. 출근길 지하철 안에서, 학교 가는 길에서, 잠들기 전 이불 속에서 드리는 짧은 한 마디가 될 수 있습니다. 아버지를 먼저 부르는 그 한 마디가 우리의 하루를 바꿉니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 결단 -->
+  <div class="decision-box">
+    <p class="decision-label">✦ 이번 주 결단</p>
+    <p class="decision-text">하루를 시작할 때마다 주기도문을 천천히 한 번씩 드리십시오.<br>입술로 외우기만 하는 기도가 아니라,<br>한 구절 한 구절 마음에 새기며 드리는 기도가 되게 하십시오.</p>
+  </div>
+
+  <!-- 마무리 말씀 -->
+  <div class="closing-verse">
+    <p class="closing-quote">"그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라"</p>
+    <p class="closing-ref">마태복음 6:33</p>
+  </div>
+
+  <p class="footer-amen">Slowly · Righteously · Together · Amen</p>
+
+  <!-- 오디오 -->
+  <div class="audio-wrap">
+    <p class="audio-label">🎵 설교 듣기</p>
+    <audio id="audio" src="2026_12_09.mp3" preload="auto" controls></audio>
+  </div>
+
+  <!-- 하단 네비 -->
+  <div class="footer-nav">
+    <a href="/sermon-75.html" class="fn-btn">← 이전 말씀</a>
+    <a href="/worship.html" class="fn-btn primary">✝ 10분 예배</a>
+    <a href="/sermons.html" class="fn-btn">말씀 목록 →</a>
+  </div>
+
+</div>
+</body>
+</html>
