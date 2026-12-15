@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>낮아진 사람이 깨어 있습니다 — 바른믿음교회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1622;--navy2:#0F1D2E;--gold:#C9A84C;--gold-l:#E8C96A;--gold-p:#F0DFAA;--sage:#7A9E7E;--sage-l:#9FC9A3;--sage-p:#D4EDD6;--cream:#F5EDD6;--border:rgba(201,168,76,0.14);--font-s:'Noto Serif KR',serif;--font-c:'Cinzel',serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:var(--font-s);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.4}
+a{color:inherit;text-decoration:none}
+
+.nav{position:sticky;top:0;z-index:200;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,22,34,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-s);font-size:17px;font-weight:700;letter-spacing:4px}
+.nav-back{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--cream);opacity:.5;text-transform:uppercase;padding:8px 16px;border:1px solid var(--border);border-radius:2px;transition:all .3s}
+.nav-back:hover{opacity:.9}
+
+.hero{padding:70px 32px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(122,158,126,.08) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:6px 18px;border-radius:20px;text-transform:uppercase;margin-bottom:28px;background:rgba(122,158,126,.1);border:1px solid rgba(122,158,126,.25);color:var(--sage)}
+.hero-title{font-family:var(--font-s);font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.5;color:var(--cream);margin-bottom:16px}
+.hero-subtitle{font-size:14px;font-weight:300;color:var(--gold-p);opacity:.7;line-height:2;margin-bottom:36px}
+.hero-verse-block{max-width:620px;margin:0 auto;padding:28px 36px;background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:12px}
+.hero-verse{font-style:italic;font-size:16px;line-height:2.1;color:var(--sage-p);opacity:.9;margin-bottom:12px}
+.hero-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase}
+
+.content{max-width:760px;margin:0 auto;padding:0 32px 80px}
+
+.section{margin-bottom:56px}
+.section-num{font-family:var(--font-c);font-size:10px;letter-spacing:4px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:var(--font-s);font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.6}
+.section-verse{font-style:italic;font-size:13px;color:var(--sage-p);opacity:.75;margin-bottom:22px;line-height:2;padding-left:16px;border-left:2px solid rgba(122,158,126,.3)}
+.section-body{font-size:15px;font-weight:300;line-height:2.6;color:var(--cream);opacity:.82}
+.section-body p{margin-bottom:18px}
+.section-body p:last-child{margin-bottom:0}
+
+.story-box{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:10px;padding:24px 28px;margin:24px 0;position:relative}
+.story-box::before{content:'✦';position:absolute;top:-10px;left:24px;background:var(--navy);padding:0 8px;font-size:12px;color:var(--sage);opacity:.6}
+.story-text{font-size:14px;font-style:italic;line-height:2.4;color:var(--cream);opacity:.75}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(122,158,126,.2),transparent);margin:48px 0}
+
+.decision-box{background:rgba(122,158,126,.08);border:1px solid rgba(122,158,126,.22);border-radius:12px;padding:32px;text-align:center;margin-bottom:48px}
+.decision-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase;margin-bottom:16px}
+.decision-text{font-size:16px;font-weight:400;line-height:2.2;color:var(--cream);opacity:.85}
+
+.closing-verse{text-align:center;padding:36px 24px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;margin-bottom:48px}
+.closing-quote{font-style:italic;font-size:17px;line-height:2.2;color:var(--gold-p);opacity:.9;margin-bottom:12px}
+.closing-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.6;text-transform:uppercase}
+
+.footer-amen{text-align:center;font-family:var(--font-c);font-size:11px;letter-spacing:5px;color:var(--cream);opacity:.3;text-transform:uppercase;margin-bottom:48px}
+
+.audio-wrap{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.2);border-radius:12px;padding:28px;text-align:center;margin-bottom:48px}
+.audio-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:16px}
+audio{width:100%;max-width:500px;border-radius:8px;outline:none}
+
+.footer-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:48px}
+.fn-btn{font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:12px 24px;border:1px solid var(--border);border-radius:4px;color:var(--cream);opacity:.5;text-transform:uppercase;transition:all .3s}
+.fn-btn:hover{opacity:.9;border-color:rgba(122,158,126,.4)}
+.fn-btn.primary{background:rgba(122,158,126,.1);border-color:rgba(122,158,126,.3);color:var(--sage);opacity:.9}
+
+@media(max-width:600px){
+  .nav{padding:0 16px}.hero{padding:50px 16px 36px}.content{padding:0 16px 60px}
+  .hero-verse-block{padding:20px}.section-body{font-size:14px}.story-box{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">✝ 바른믿음교회</div>
+  <a href="/sermons.html" class="nav-back">← 말씀 목록</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">🌙 수요 저녁 · 2026년 12월 16일 수요일</div>
+  <h1 class="hero-title">낮아진 사람이 깨어 있습니다</h1>
+  <p class="hero-subtitle">베드로전서 5장 — 하나님의 능하신 손 아래에서 겸손하고, 염려를 맡기고, 깨어 있는 삶</p>
+  <div class="hero-verse-block">
+    <p class="hero-verse">"그러므로 하나님의 능하신 손 아래에서 겸손하라 때가 되면 너희를 높이시리라 너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라"</p>
+    <p class="hero-ref">베드로전서 5:6–7</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <p class="section-num">Part 01</p>
+    <h2 class="section-title">겸손으로 허리를 동이라</h2>
+    <p class="section-verse">"다 서로 겸손으로 허리를 동이라 하나님은 교만한 자를 대적하시되 겸손한 자들에게는 은혜를 주시느니라" — 베드로전서 5:5</p>
+    <div class="section-body">
+      <p>회사에서 열심히 일했는데 공은 다른 사람이 가져가고, 집에서는 가족을 위해 애쓰는데 고맙다는 말 한마디 듣기 어렵습니다. 그럴 때 마음에서 소리가 올라옵니다. <em>내가 얼마나 고생하는데.</em> 어느새 마음은 서운함과 억울함으로 가득 찹니다. 또 어느 날 돌아보면 기도가 줄고 말씀을 펴 본 지도 오래되어, 큰 죄를 지은 것도 아닌데 영적으로 잠들어 있습니다.</p>
+      <p>이런 우리에게 베드로는 겸손과 깨어 있음을 말합니다. 자기를 높이는 사람은 영적으로 잠들기 쉽고, 하나님 앞에 낮아진 사람은 깨어 있게 됩니다.</p>
+      <p>베드로는 자신을 "나는 함께 장로 된 자"라고 소개합니다. 수제자였지만 높은 자리에 서지 않았습니다. 주님을 절대 버리지 않겠다고 큰소리치고 그날 밤 세 번 부인한 자신의 연약함을 알았기 때문입니다. 그런 베드로를 부활하신 주님이 찾아와 "내 양을 먹이라" 하고 다시 세우셨습니다. 베드로의 겸손은 <strong>은혜를 입은 사람의 겸손</strong>이었습니다.</p>
+      <p>"허리를 동이라"는 말은 종이 앞치마를 두르듯 섬길 준비를 하라는 뜻입니다. 베드로는 마지막 만찬에서 수건을 허리에 두르고 제자들의 발을 씻기신 예수님을 떠올렸을 것입니다. 우리가 두르는 겸손의 수건은 먼저 예수님이 두르셨던 수건입니다. 나를 위해 낮아지신 예수님을 바라볼 때 우리 마음이 자연스럽게 낮아집니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">오랫동안 장로로 섬기신 어르신이 계셨습니다. 주일마다 예배가 끝나면 아무도 모르게 화장실 청소를 하셨습니다.<br><br>
+      어느 날 젊은 집사가 보고 "장로님, 이런 일은 저희가 하겠습니다" 하고 말렸습니다. 장로님이 웃으며 대답하셨습니다.<br><br>
+      <em>"예수님은 내 더러운 발도 씻겨 주셨는데, 이 정도는 아무것도 아닙니다."</em><br><br>
+      그 교회 젊은이들은 장로님의 말씀보다 그 뒷모습에서 더 많은 것을 배웠다고 합니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 02</p>
+    <h2 class="section-title">능하신 손 아래, 염려를 맡기라</h2>
+    <p class="section-verse">"너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라" — 베드로전서 5:7</p>
+    <div class="section-body">
+      <p>성경에서 하나님의 손은 우리를 다듬고 낮추시는 손이기도 하고, 우리를 붙드시고 건지시는 손이기도 합니다. 지금 내 삶을 누르는 것 같은 그 손이 사실은 나를 지키고 계신 바로 그 손입니다.</p>
+      <p>"때가 되면 너희를 높이시리라." 내 힘으로 올라가려고 애쓰지 말라는 말씀입니다. 높이시는 분도, 그 시간표도 하나님께 있습니다. 이 말씀이 가장 분명하게 이루어진 분이 예수 그리스도이십니다. 빌립보서 2장대로 십자가까지 내려가셨고, 하나님이 그분을 지극히 높이셨습니다. 우리가 걷는 겸손의 길은 예수님이 먼저 걸으신 길이고, 그 길의 끝은 영광입니다.</p>
+      <p>염려를 내가 붙들고 있는 것도 사실은 교만의 한 모습입니다. 내가 해결해야 한다, 내가 책임져야 한다는 생각이기 때문입니다. 겸손한 사람은 자기 짐을 하나님께 내려놓을 줄 아는 사람입니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어린 아들과 아버지가 함께 장을 보고 돌아오는 길이었습니다. 아이가 자기도 돕겠다며 무거운 봉지를 두 손으로 끌어안고 낑낑대며 걸었습니다. 몇 걸음 못 가서 얼굴이 빨개졌습니다.<br><br>
+      아버지가 웃으며 말했습니다.<br><br>
+      <em>"아들아, 그 봉지 아빠한테 주렴. 아빠는 너를 들고도 걸을 수 있단다."</em></p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 03</p>
+    <h2 class="section-title">근신하라, 깨어 있으라</h2>
+    <p class="section-verse">"근신하라 깨어라 너희 대적 마귀가 우는 사자 같이 두루 다니며 삼킬 자를 찾나니" — 베드로전서 5:8</p>
+    <div class="section-body">
+      <p>염려를 맡겼다고 영적으로 잠들어도 된다는 말이 아닙니다. 오히려 마음이 가벼워진 사람만이 깨어 있을 수 있습니다. 이 말씀을 쓴 사람이 베드로라는 사실이 깊이 와닿습니다. 겟세마네에서 예수님은 "깨어 기도하라" 하셨지만 베드로는 그 밤에 잠들었고, 몇 시간 뒤 주님을 세 번 부인했습니다. 깨어 있지 못한 영혼이 얼마나 쉽게 무너지는지 그는 압니다.</p>
+      <p>그런데 주님은 그런 베드로를 버리지 않으셨습니다. <em>"내가 너를 위하여 네 믿음이 떨어지지 않기를 기도하였노니 너는 돌이킨 후에 네 형제를 굳게 하라."</em> 오늘 베드로가 우리에게 깨어 있으라고 하는 것도 그 주님의 기도 덕분입니다. 넘어졌던 사람이 이제는 형제를 굳게 세우고 있습니다.</p>
+      <p>깨어 있음은 거창한 데서 시작하지 않습니다. 하루를 여는 첫 생각을 주님께 드리는 것, 잠들기 전 휴대폰 대신 말씀 한 구절을 보는 것, 마음에 미움이나 서운함이 자라기 시작할 때 바로 주님 앞에 내어놓는 것입니다. 마귀는 큰 문을 부수고 들어오지 않고 조금 열린 틈을 찾아 들어옵니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어느 권사님은 매일 밤 작은 수첩에 오늘 하루 마음이 흔들렸던 순간을 한 줄씩 적고, 그 한 줄 한 줄을 놓고 기도하십니다. 그렇게 수십 년을 사셨습니다.<br><br>
+      <em>"적어 놓고 기도하면, 그 일이 내 마음에 뿌리를 내리지 못하더라고요."</em><br><br>
+      깨어 있다는 것은 내 마음을 날마다 주님 앞에 비추어 보는 것입니다.</p>
+    </div>
+    <div class="section-body">
+      <p>오늘 말씀을 한 문장으로 정리하면 이렇습니다. <strong>하나님의 손 아래로 낮아진 사람만이 염려를 맡길 수 있고, 염려를 맡긴 사람만이 깨어 있을 수 있습니다.</strong> 우리를 온전하게 하시는 분은 하나님이십니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="decision-box">
+    <p class="decision-label">✦ 이번 주 결단</p>
+    <p class="decision-text">매일 밤 잠들기 전 5분,<br>오늘 내 마음을 무겁게 했던 염려 하나를<br>이름 불러 주님께 맡기는 기도를 드리십시오.</p>
+  </div>
+
+  <div class="closing-verse">
+    <p class="closing-quote">"모든 은혜의 하나님 곧 그리스도 안에서 너희를 부르사 자기의 영원한 영광에 들어가게 하신 이가 친히 온전하게 하시며 굳건하게 하시며 강하게 하시며 터를 견고하게 하시리라"</p>
+    <p class="closing-ref">베드로전서 5:10</p>
+  </div>
+
+  <p class="footer-amen">Slowly · Righteously · Together · Amen</p>
+
+  <div class="audio-wrap">
+    <p class="audio-label">🎵 설교 듣기</p>
+    <audio id="audio" src="2026_12_16.mp3" preload="auto" controls></audio>
+  </div>
+
+  <div class="footer-nav">
+    <a href="/sermon-77.html" class="fn-btn">← 이전 말씀</a>
+    <a href="/worship.html" class="fn-btn primary">✝ 10분 예배</a>
+    <a href="/sermons.html" class="fn-btn">말씀 목록 →</a>
+  </div>
+
+</div>
+</body>
+</html>
