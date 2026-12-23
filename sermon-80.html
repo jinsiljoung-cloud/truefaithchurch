@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>어디서나 붙드시는 손 — 바른믿음교회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1622;--navy2:#0F1D2E;--gold:#C9A84C;--gold-l:#E8C96A;--gold-p:#F0DFAA;--sage:#7A9E7E;--sage-l:#9FC9A3;--sage-p:#D4EDD6;--cream:#F5EDD6;--border:rgba(201,168,76,0.14);--font-s:'Noto Serif KR',serif;--font-c:'Cinzel',serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:var(--font-s);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.4}
+a{color:inherit;text-decoration:none}
+
+.nav{position:sticky;top:0;z-index:200;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,22,34,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-s);font-size:17px;font-weight:700;letter-spacing:4px}
+.nav-back{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--cream);opacity:.5;text-transform:uppercase;padding:8px 16px;border:1px solid var(--border);border-radius:2px;transition:all .3s}
+.nav-back:hover{opacity:.9}
+
+.hero{padding:70px 32px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(122,158,126,.08) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:6px 18px;border-radius:20px;text-transform:uppercase;margin-bottom:28px;background:rgba(122,158,126,.1);border:1px solid rgba(122,158,126,.25);color:var(--sage)}
+.hero-title{font-family:var(--font-s);font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.5;color:var(--cream);margin-bottom:16px}
+.hero-subtitle{font-size:14px;font-weight:300;color:var(--gold-p);opacity:.7;line-height:2;margin-bottom:36px}
+.hero-verse-block{max-width:620px;margin:0 auto;padding:28px 36px;background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:12px}
+.hero-verse{font-style:italic;font-size:16px;line-height:2.1;color:var(--sage-p);opacity:.9;margin-bottom:12px}
+.hero-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase}
+
+.content{max-width:760px;margin:0 auto;padding:0 32px 80px}
+
+.section{margin-bottom:56px}
+.section-num{font-family:var(--font-c);font-size:10px;letter-spacing:4px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:var(--font-s);font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.6}
+.section-verse{font-style:italic;font-size:13px;color:var(--sage-p);opacity:.75;margin-bottom:22px;line-height:2;padding-left:16px;border-left:2px solid rgba(122,158,126,.3)}
+.section-body{font-size:15px;font-weight:300;line-height:2.6;color:var(--cream);opacity:.82}
+.section-body p{margin-bottom:18px}
+.section-body p:last-child{margin-bottom:0}
+
+.story-box{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:10px;padding:24px 28px;margin:24px 0;position:relative}
+.story-box::before{content:'✦';position:absolute;top:-10px;left:24px;background:var(--navy);padding:0 8px;font-size:12px;color:var(--sage);opacity:.6}
+.story-text{font-size:14px;font-style:italic;line-height:2.4;color:var(--cream);opacity:.75}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(122,158,126,.2),transparent);margin:48px 0}
+
+.decision-box{background:rgba(122,158,126,.08);border:1px solid rgba(122,158,126,.22);border-radius:12px;padding:32px;text-align:center;margin-bottom:48px}
+.decision-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase;margin-bottom:16px}
+.decision-text{font-size:16px;font-weight:400;line-height:2.2;color:var(--cream);opacity:.85}
+
+.closing-verse{text-align:center;padding:36px 24px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;margin-bottom:48px}
+.closing-quote{font-style:italic;font-size:17px;line-height:2.2;color:var(--gold-p);opacity:.9;margin-bottom:12px}
+.closing-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.6;text-transform:uppercase}
+
+.footer-amen{text-align:center;font-family:var(--font-c);font-size:11px;letter-spacing:5px;color:var(--cream);opacity:.3;text-transform:uppercase;margin-bottom:48px}
+
+.audio-wrap{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.2);border-radius:12px;padding:28px;text-align:center;margin-bottom:48px}
+.audio-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:16px}
+audio{width:100%;max-width:500px;border-radius:8px;outline:none}
+
+.footer-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:48px}
+.fn-btn{font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:12px 24px;border:1px solid var(--border);border-radius:4px;color:var(--cream);opacity:.5;text-transform:uppercase;transition:all .3s}
+.fn-btn:hover{opacity:.9;border-color:rgba(122,158,126,.4)}
+.fn-btn.primary{background:rgba(122,158,126,.1);border-color:rgba(122,158,126,.3);color:var(--sage);opacity:.9}
+
+@media(max-width:600px){
+  .nav{padding:0 16px}.hero{padding:50px 16px 36px}.content{padding:0 16px 60px}
+  .hero-verse-block{padding:20px}.section-body{font-size:14px}.story-box{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">✝ 바른믿음교회</div>
+  <a href="/sermons.html" class="nav-back">← 말씀 목록</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">🌙 수요 저녁 · 2026년 12월 23일 수요일</div>
+  <h1 class="hero-title">어디서나 붙드시는 손</h1>
+  <p class="hero-subtitle">시편 139편 — 나를 다 아시고 어디서나 함께하시는 하나님 앞에서 숨지 말고 마음을 여는 삶</p>
+  <div class="hero-verse-block">
+    <p class="hero-verse">"내가 새벽 날개를 치며 바다 끝에 가서 거주할지라도 거기서도 주의 손이 나를 인도하시며 주의 오른손이 나를 붙드시리이다"</p>
+    <p class="hero-ref">시편 139:9–10</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <p class="section-num">Part 01</p>
+    <h2 class="section-title">나를 완전히 아시는 하나님</h2>
+    <p class="section-verse">"여호와여 주께서 나를 살펴 보셨으므로 나를 아시나이다 주께서 내가 앉고 일어섬을 아시고 멀리서도 나의 생각을 밝히 아시오며" — 시편 139:1–2</p>
+    <div class="section-body">
+      <p>사람들 앞에서는 웃고 있는데 속으로는 울고 있던 날이 있습니다. 누가 괜찮냐고 물으면 괜찮다고 하지만 사실은 하나도 괜찮지 않았던 날. 부모님 세대는 자녀에게 짐이 될까 봐 아픈 것도 외로운 것도 혼자 삭이시고, 아이들도 나를 진짜로 알아주는 사람이 없다고 느낍니다. 우리는 누군가 나를 알아주기를 바라면서도 내 진짜 모습을 알면 떠날까 봐 두려워서 조금씩 가면을 쓰고 삽니다.</p>
+      <p>그런데 시편 139편에는 자기를 숨기지 않는 한 사람이 나옵니다. 다윗입니다. 사울에게 쫓기고, 큰 죄로 무너지고, 아들 압살롬에게 배신까지 당한 그가 자신을 가장 깊이 아시는 분이 누구인지 고백합니다. 이 시는 "주께서 나를 살펴 보셨으므로 나를 아시나이다"로 시작해 "나를 살피사"라는 간구로 끝납니다. 하나님이 나를 아신다는 사실이 처음에는 고백이었다가 마지막에는 기도가 됩니다.</p>
+      <p>하나님은 내가 앉고 일어서는 가장 평범한 움직임까지, 입 밖에 내지 않은 생각까지 아십니다. "살펴 보셨다"는 말에는 광부가 땅을 깊이 파서 숨은 것을 찾아내듯 철저하게 조사한다는 뜻이 담겨 있습니다. 솔직히 처음에는 두렵습니다. 내가 품었던 미움도, 남몰래 지은 죄도 다 아신다는 뜻이기 때문입니다.</p>
+      <p>그러나 복음서의 예수님을 보십시오. 나다나엘을 무화과나무 아래에서 이미 보셨고, 사마리아 여인의 숨기고 싶은 지난 삶을 다 아셨고, 베드로가 부인할 것도 미리 아셨습니다. 그런데도 그들을 떠나지 않으셨습니다. 여인에게 생수를 주시고, 베드로를 다시 찾아가 사명을 맡기셨으며, 마침내 우리의 모든 죄를 아시는 그 주님이 그 죄를 짊어지고 십자가에 달리셨습니다. 하나님의 앎은 우리를 고발하기 위한 앎이 아니라 <strong>구원하기 위한 앎</strong>입니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어느 집사님은 아들이 학교에서 돌아와 현관문을 여는 소리만 들어도 그날 무슨 일이 있었는지 안다고 합니다. 발소리가 가벼우면 좋은 일이 있었고, 문을 조용히 닫으면 속상한 일이 있었다는 것입니다.<br><br>
+      아들은 아무 말도 하지 않았는데 어머니는 이미 따뜻한 밥상을 차리고 기다리고 있었습니다. "엄마는 어떻게 다 아세요?" 어머니가 웃으며 대답했습니다.<br><br>
+      <em>"너를 사랑하니까 알지."</em></p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 02</p>
+    <h2 class="section-title">어디서나 함께하시고 붙드시는 하나님</h2>
+    <p class="section-verse">"내가 주의 영을 떠나 어디로 가며 주의 앞에서 어디로 피하리이까" — 시편 139:7</p>
+    <div class="section-body">
+      <p>다윗은 가장 높은 하늘과 가장 깊은 스올, 동쪽 끝과 바다 건너 서쪽 끝을 말합니다. 세상 어디에도 하나님이 계시지 않은 곳은 없다는 고백입니다. 숨을 곳이 없다는 말처럼 들려 두려울 수 있지만, 다윗의 말은 도망칠 수 없다는 탄식이 아닙니다. 어디에 있든 <strong>주의 손이 나를 인도하시고 주의 오른손이 나를 붙드신다</strong>는 기쁜 고백입니다. 하나님은 우리를 붙잡아 가두시는 분이 아니라 넘어지지 않도록 붙들어 주시는 분입니다.</p>
+      <p>이 약속은 예수 그리스도 안에서 이루어졌습니다. 하나님이 사람의 몸을 입고 오셨고 그분의 이름은 임마누엘, 하나님이 우리와 함께 계신다는 뜻입니다. 주님은 십자가에서 죽음의 가장 깊은 곳까지 내려가셨고, 다시 살아나 "내가 세상 끝날까지 너희와 항상 함께 있으리라" 약속하셨습니다. 히브리서 13장 5절도 "내가 결코 너희를 버리지 아니하고 결코 너희를 떠나지 아니하리라" 말씀합니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어느 권사님은 남편을 먼저 하늘나라로 보내고 한동안 밤마다 혼자 우셨다고 합니다. 빈집이 너무 넓게 느껴졌고 세상에 혼자 남겨진 것 같았답니다.<br><br>
+      그러던 어느 밤 성경을 펴니 시편 139편이 눈에 들어왔습니다. "스올에 내 자리를 펼지라도 거기 계시니이다."<br><br>
+      권사님은 이렇게 고백하셨습니다. <em>"내가 가장 깊은 슬픔에 빠져 있던 그곳에도 주님이 먼저 와 계셨구나."</em></p>
+    </div>
+    <div class="section-body">
+      <p>지금 어떤 골짜기를 지나고 계십니까? 병원 침상에, 무거운 짐을 진 일터에, 아무도 모르는 마음의 어둠 속에 계십니까? 그곳에도 주님은 계시고, 주님의 오른손이 지금 여러분을 붙들고 계십니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 03</p>
+    <h2 class="section-title">숨지 말고 마음을 열라</h2>
+    <p class="section-verse">"하나님이여 나를 살피사 내 마음을 아시며 나를 시험하사 내 뜻을 아옵소서 내게 무슨 악한 행위가 있나 보시고 나를 영원한 길로 인도하소서" — 시편 139:23–24</p>
+    <div class="section-body">
+      <p>다윗은 하나님이 자기를 다 아신다는 것을 알았기에 숨지 않았습니다. 오히려 마음을 활짝 열고 기도했습니다. "제가 모르는 제 안의 악한 것까지 보여 주십시오." 우리는 다른 사람의 잘못은 잘 보면서 내 잘못에는 어둡고, 내 생각이 옳다고 여기며 내 상처만 크게 봅니다. 그래서 하나님의 빛이 필요합니다.</p>
+      <p>하나님 앞에서 정직하게 털어놓을 때 우리를 기다리는 것은 정죄가 아니라 용서입니다. 요한일서 1장 9절은 "만일 우리가 우리 죄를 자백하면 그는 미쁘시고 의로우사 우리 죄를 사하시며 우리를 모든 불의에서 깨끗하게 하실 것이요" 하고 말씀합니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어린아이가 넘어져 무릎이 까지면 처음에는 상처를 감춥니다. 혼날까 봐 두렵기 때문입니다. 그런데 상처를 숨기면 덧나고 곪습니다.<br><br>
+      엄마에게 보여 주어야 약을 바르고 싸매 줄 수 있습니다.<br><br>
+      우리 마음의 상처와 죄도 마찬가지입니다. 하나님께 내어 보일 때 비로소 치료가 시작됩니다.</p>
+    </div>
+    <div class="section-body">
+      <p>오늘 말씀을 한 문장으로 정리하면 이렇습니다. <strong>나를 다 아시고 어디서나 함께하시는 하나님 앞에서 우리는 숨지 말고 마음을 열어야 합니다.</strong> 우리가 이렇게 하나님 앞에 설 수 있는 것은 우리가 깨끗해서가 아니라 예수 그리스도가 우리의 모든 죄를 십자가에서 담당하셨기 때문입니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="decision-box">
+    <p class="decision-label">✦ 이번 주 결단</p>
+    <p class="decision-text">하루를 마칠 때마다 시편 139편 23–24절을 소리 내어 읽고,<br>"하나님, 오늘 제 마음을 살펴 주십시오"<br>하고 기도하십시오.</p>
+  </div>
+
+  <div class="closing-verse">
+    <p class="closing-quote">"볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라"</p>
+    <p class="closing-ref">마태복음 28:20</p>
+  </div>
+
+  <p class="footer-amen">Slowly · Righteously · Together · Amen</p>
+
+  <div class="audio-wrap">
+    <p class="audio-label">🎵 설교 듣기</p>
+    <audio id="audio" src="2026_12_23.mp3" preload="auto" controls></audio>
+  </div>
+
+  <div class="footer-nav">
+    <a href="/sermon-79.html" class="fn-btn">← 이전 말씀</a>
+    <a href="/worship.html" class="fn-btn primary">✝ 10분 예배</a>
+    <a href="/sermons.html" class="fn-btn">말씀 목록 →</a>
+  </div>
+
+</div>
+</body>
+</html>
