@@ -9,7 +9,8 @@
      crossorigin="anonymous"></script>
 
 <!-- ── 기본 SEO ── -->
-<title>바른믿음교회 — 언제 어디서든 딱 10분, 온라인 예배 | True Faith Church</title>
+<title>바른믿음온라인교회 | 바른믿음교회 — 언제 어디서든 딱 10분 예배</title>
+<link rel="alternate" type="application/rss+xml" title="바른믿음교회 말씀" href="https://truefaithchurch.co.kr/rss.xml">
 <meta name="description" content="바른믿음교회는 믿음은 있지만 교회 가기 힘드신 분들을 위한 온라인교회입니다. 스마트폰·PC로 어디서든 10분 예배, 말씀, 찬양을 드릴 수 있습니다. 느리게·바르게·함께.">
 <meta name="keywords" content="바른믿음교회, 온라인교회, 온라인예배, 10분예배, 기독교, 비교단교회, True Faith Church, 인터넷교회, MZ세대교회, 스마트폰예배, 디지털교회">
 <meta name="author" content="Daniel Joung 목사 | 바른믿음교회">
@@ -42,7 +43,8 @@
   "@context": "https://schema.org",
   "@type": "Church",
   "name": "바른믿음교회",
-  "alternateName": "True Faith Church",
+  "alternateName": ["바른믿음온라인교회", "True Faith Church"],
+  "image": "https://truefaithchurch.co.kr/og-image.jpg",
   "url": "https://truefaithchurch.co.kr",
   "description": "믿음은 있지만 교회 가기 힘드신 분들을 위한 온라인교회. 언제 어디서든 10분 예배.",
   "address": {
@@ -50,7 +52,8 @@
     "addressCountry": "KR"
   },
   "sameAs": [
-    "https://www.youtube.com/channel/UCNeUZSIEEZEAinA79ofUosg"
+    "https://www.youtube.com/channel/UCNeUZSIEEZEAinA79ofUosg",
+    "https://blog.naver.com/sacred_minimalism"
   ],
   "slogan": "느리게, 바르게, 함께",
   "founder": {
@@ -332,7 +335,7 @@ footer{background:var(--footer-bg);padding:64px 40px 36px;border-top:1px solid v
 
 <!-- NAV -->
 <nav class="nav" id="mainNav">
-  <a href="#" class="nav-logo">
+  <a href="/" class="nav-logo">
     <div class="nav-cross"></div>
     <span class="nav-logo-text">True Faith Church</span>
   </a>
@@ -527,24 +530,13 @@ footer{background:var(--footer-bg);padding:64px 40px 36px;border-top:1px solid v
       <div class="ft-cols">
         <div class="ft-col"><div class="ft-col-title" id="ftCol1">예배</div><a href="/worship.html" id="ftL1">10분 예배</a><a href="/sermons.html" id="ftL2">말씀</a><a href="/praise.html" id="ftL3">찬양</a></div>
         <div class="ft-col"><div class="ft-col-title" id="ftCol2">함께하기</div><a href="#join" id="ftL4">공동체 가입</a><a href="#donate" id="ftL5">후원하기</a><a href="#community" id="ftL6">위클리 레터</a></div>
-        <div class="ft-col"><div class="ft-col-title" id="ftCol3">채널</div><a href="https://blog.naver.com/sacred_minimalism" target="_blank" id="ftL7">네이버 블로그</a><a href="https://www.youtube.com/channel/UCNeUZSIEEZEAinA79ofUosg" target="_blank" id="ftL8"><svg width="14" height="10" viewBox="0 0 22 16" fill="none" style="vertical-align:middle;margin-right:5px"><rect width="22" height="16" rx="4" fill="#c4302b"/><path d="M8.5 4.5L15.5 8L8.5 11.5V4.5Z" fill="white"/></svg>유튜브</a><a href="#" id="ftL9">인스타그램</a></div>
+        <div class="ft-col"><div class="ft-col-title" id="ftCol3">채널</div><a href="https://blog.naver.com/sacred_minimalism" target="_blank" id="ftL7">네이버 블로그</a><a href="https://www.youtube.com/channel/UCNeUZSIEEZEAinA79ofUosg" target="_blank" id="ftL8"><svg width="14" height="10" viewBox="0 0 22 16" fill="none" style="vertical-align:middle;margin-right:5px"><rect width="22" height="16" rx="4" fill="#c4302b"/><path d="M8.5 4.5L15.5 8L8.5 11.5V4.5Z" fill="white"/></svg>유튜브</a></div>
       </div>
     </div>
     <div class="ft-bottom">
       <span class="ft-copy">© 2026 TRUE FAITH CHURCH · ALL RIGHTS RESERVED</span>
       <span class="ft-disc">비교단 독립 사역 · 모든 후원은 자율적입니다<br>Independent Christian Ministry · Non-Denominational</span>
       <!-- 방문자 카운터 -->
-      <div class="ft-counter">
-        <div class="ft-counter-dot"></div>
-        <span class="ft-counter-text">TODAY</span>
-        <span class="ft-counter-num" id="cntToday">—</span>
-        <span class="ft-counter-text" style="opacity:.15">·</span>
-        <span class="ft-counter-text">TOTAL</span>
-        <span class="ft-counter-num" id="cntTotal">—</span>
-        <span class="ft-counter-text" style="opacity:.15">·</span>
-        <span class="ft-counter-text">VISITORS</span>
-        <div class="ft-counter-dot" style="animation-delay:.8s"></div>
-      </div>
     </div>
   </div>
 </footer>
@@ -669,22 +661,6 @@ function applyLang(lang){
 }
 if(currentLang==="en")applyLang("en");
 
-/* visitor counter */
-(function(){
-  var today=new Date().toISOString().slice(0,10);
-  var total=parseInt(localStorage.getItem("jm_vt")||"0");
-  var tc=parseInt(localStorage.getItem("jm_vd")||"0");
-  var ld=localStorage.getItem("jm_vdate")||"";
-  if(ld!==today){tc=0;localStorage.setItem("jm_vdate",today);}
-  total++;tc++;
-  localStorage.setItem("jm_vt",total);
-  localStorage.setItem("jm_vd",tc);
-  function fmt(n){var s=String(n),r="";for(var i=0;i<s.length;i++){if(i&&(s.length-i)%3===0)r+=",";r+=s[i];}return r;}
-  var eT=document.getElementById("cntToday");
-  var eA=document.getElementById("cntTotal");
-  if(eT)eT.textContent=fmt(tc);
-  if(eA)eA.textContent=fmt(total);
-})();
 </script>
 </body>
 </html>
