@@ -629,7 +629,6 @@ input{font-family:inherit}
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 // ── CONFIG ──
-const ADMIN_PW       = 'joungmin2025';   // ← 비밀번호 (원하시면 변경하세요)
 const SITE_ID        = 'jeongminchurch';   // Netlify site name
 const EMAILJS_SVC    = 'service_rfhl58b';
 const EMAILJS_PUBKEY = 'xhvEEyReSUGatSOh3';
@@ -657,9 +656,16 @@ document.getElementById('dailyScripture').textContent = sc.text;
 document.getElementById('dailyRef').textContent = '— ' + sc.ref + ' —';
 
 // ── LOGIN ──
-function doLogin() {
+// 비밀번호는 서버(Apps Script)에서만 확인합니다
+async function checkAdminPassword(password) {
+  try {
+    const res = await fetch('https://script.google.com/macros/s/AKfycbyrVvTToA12EsXS-jNFiVgTZNO2NH6awwtX_4Hk_VuFWrEu1xGwFvITlxUU3pIFz6Xi7w/exec', { method: 'POST', body: JSON.stringify({ action: 'adminLogin', password }) });
+    return (await res.json()).ok === true;
+  } catch(e) { return false; }
+}
+async function doLogin() {
   const pw = document.getElementById('pwInput').value;
-  if (pw === ADMIN_PW) {
+  if (await checkAdminPassword(pw)) {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('dashboard').classList.add('show');
     sessionStorage.setItem('jm_admin', '1');

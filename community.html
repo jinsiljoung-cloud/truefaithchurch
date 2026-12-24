@@ -199,6 +199,7 @@ input,textarea{font-family:inherit}
     <div class="login-sub">신도 확인 후 글을 쓸 수 있습니다</div>
     <input class="login-input" type="text" id="loginName" placeholder="가입하신 이름">
     <input class="login-input" type="email" id="loginEmail" placeholder="가입하신 이메일">
+    <input class="login-input" type="password" id="loginPw" placeholder="관리자 비밀번호 (성도님은 비워두세요)" autocomplete="current-password">
     <button class="login-btn" onclick="doLogin()">✝ 로그인</button>
     <div class="login-err" id="loginErr">이름 또는 이메일이 맞지 않습니다</div>
     <span class="login-close" onclick="closeLogin()">취소</span>
@@ -397,9 +398,8 @@ input,textarea{font-family:inherit}
 /* ══════════════════════
    CONFIG
 ══════════════════════ */
-const ADMIN_EMAIL = 'jinsiljoung@gmail.com';
-const ADMIN_PW    = 'joungmin2025';
 const USER_KEY    = 'jm_user';
+const SECRET_KEY  = 'jm_board_secret';
 const GS_URL      = 'https://script.google.com/macros/s/AKfycbyrVvTToA12EsXS-jNFiVgTZNO2NH6awwtX_4Hk_VuFWrEu1xGwFvITlxUU3pIFz6Xi7w/exec';
 
 /* ══════════════════════
@@ -422,22 +422,55 @@ document.getElementById('todayRef').textContent   = '— ' + dv.ref + ' —';
    AUTH
 ══════════════════════ */
 let currentUser = JSON.parse(sessionStorage.getItem(USER_KEY) || 'null');
+if (currentUser) currentUser.isAdmin = !!currentUser.token;
+
+// 내 글을 증명하는 이 브라우저만의 열쇠
+let mySecret = '';
+try { mySecret = localStorage.getItem(SECRET_KEY) || ''; } catch(e) {}
+if (!mySecret) {
+  mySecret = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2,'0')).join('');
+  try { localStorage.setItem(SECRET_KEY, mySecret); } catch(e) {}
+}
+const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
+async function api(data) {
+  const res = await fetch(GS_URL, { method: 'POST',
+    body: JSON.stringify({ secret: mySecret, token: currentUser?.token || '', ...data }) });
+  return await res.json();
+}
+function apiError(r) {
+  if (r && r.error === 'not_allowed') return currentUser?.isAdmin
+    ? '관리자 로그인이 만료되었습니다. 로그아웃 후 다시 로그인해 주세요'
+    : '글을 쓰신 기기에서만 수정·삭제할 수 있습니다';
+  if (r && r.error === 'admin_only') return '관리자 로그인이 만료되었습니다. 로그아웃 후 다시 로그인해 주세요';
+  return '처리 중 오류가 발생했습니다. 다시 시도해 주세요';
+}
 
 function openLogin()  { document.getElementById('loginOverlay').classList.add('open'); }
 function closeLogin() { document.getElementById('loginOverlay').classList.remove('open'); }
 
-function doLogin() {
+async function doLogin() {
   const name  = document.getElementById('loginName').value.trim();
   const email = document.getElementById('loginEmail').value.trim();
   if (!name || !email) { showErr('이름과 이메일을 입력해 주세요'); return; }
 
-  // 관리자 체크
-  const isAdmin = email === ADMIN_EMAIL;
+  const pw = document.getElementById('loginPw').value;
 
   // 신도 체크 (Netlify Forms에 가입된 신도 — 로컬에서는 이메일 형식만 확인)
   if (!email.includes('@')) { showErr('올바른 이메일을 입력해 주세요'); return; }
 
-  currentUser = { name, email, isAdmin };
+  let token = '';
+  if (pw) {
+    let r = {};
+    try { r = await api({ action: 'adminLogin', password: pw }); } catch(e) {}
+    if (!r.ok) {
+      showErr(r.error === 'locked' ? '여러 번 틀려 잠겼습니다. 10분 뒤 다시 시도해 주세요'
+        : r.error === 'wrong_password' ? '관리자 비밀번호가 맞지 않습니다' : '관리자 로그인을 아직 사용할 수 없습니다');
+      return;
+    }
+    token = r.token;
+    document.getElementById('loginPw').value = '';
+  }
+  currentUser = { name, email, token, isAdmin: !!token };
   sessionStorage.setItem(USER_KEY, JSON.stringify(currentUser));
   closeLogin();
   updateUI();
@@ -476,6 +509,8 @@ function updateUI() {
     loginBtn.style.display  = 'block';
     logoutBtn.style.display = 'none';
     if (letterBtn) letterBtn.style.display = 'none';
+    const editBtn = document.getElementById('verse-edit-btn');
+    if (editBtn) editBtn.style.display = 'none';
   }
   renderAll();
 }
@@ -487,37 +522,28 @@ let postsCache = [];
 
 async function getPosts() {
   try {
-    const res = await fetch(GS_URL + '?action=getPosts');
-    postsCache = await res.json();
+    let posts = (await api({ action: 'listPosts' })).posts;
+    if (!Array.isArray(posts)) posts = await (await fetch(GS_URL + '?action=getPosts')).json();
+    postsCache = posts.map(p => ({ ...p, id: Number(p.id), title: String(p.title ?? ''), body: String(p.body ?? ''), author: String(p.author ?? '') }));
     return postsCache;
   } catch(e) { console.error('글 불러오기 실패', e); return postsCache; }
 }
 
 async function savePosts_add(post) {
   try {
-    const res = await fetch(GS_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'addPost', post })
-    });
-    return await res.json();
+    return await api({ action: 'addPost', post });
   } catch(e) { console.error('글 저장 실패', e); return { ok: false }; }
 }
 
 async function savePosts_delete(id) {
   try {
-    await fetch(GS_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'deletePost', id })
-    });
-  } catch(e) { console.error('글 삭제 실패', e); }
+    return await api({ action: 'deletePost', id });
+  } catch(e) { console.error('글 삭제 실패', e); return { ok: false }; }
 }
 
-async function savePosts_like(id, email, action) {
+async function savePosts_like(id, action) {
   try {
-    await fetch(GS_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'likePost', id, email, likeAction: action })
-    });
+    await api({ action: 'likePost', id, likeAction: action });
   } catch(e) { console.error('좋아요 실패', e); }
 }
 
@@ -531,10 +557,7 @@ async function getTodayVerse() {
 
 async function setTodayVerse(verse, ref) {
   try {
-    await fetch(GS_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'setTodayVerse', verse, ref })
-    });
+    await api({ action: 'setTodayVerse', verse, ref });
   } catch(e) { console.error('말씀 저장 실패', e); }
 }
 
@@ -612,7 +635,7 @@ window.submitPost = async function submitPost(type) {
     await renderAll();
     alert('✝ 글이 등록되었습니다!');
   } else {
-    alert('저장 중 오류가 발생했습니다. 다시 시도해 주세요.');
+    alert(apiError(result));
   }
 }
 
@@ -642,27 +665,27 @@ function renderPosts(type, posts) {
 
   container.innerHTML = all.map(p => {
     const date = new Date(p.date).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
-    const initial = p.author.charAt(0);
+    const initial = esc(p.author.charAt(0));
     const adminBadge = p.isAdmin ? `<span class="post-admin-badge">✝ 목사</span>` : '';
     const tagClass = type === 'meditation' ? 'tag-meditation' : 'tag-writing';
-    const tagText  = p.extra || (type==='meditation' ? '묵상' : type==='writing' ? '기도·감사' : '레터');
-    const canDel   = currentUser && (currentUser.email === p.email || currentUser.isAdmin);
-    const canEdit  = currentUser && currentUser.email === p.email;
+    const tagText  = esc(p.extra) || (type==='meditation' ? '묵상' : type==='writing' ? '기도·감사' : '레터');
+    const canDel   = p.mine || currentUser?.isAdmin;
+    const canEdit  = p.mine;
     return `
     <div class="post-card" id="post-${p.id}">
       <div class="post-meta">
         <div class="post-author">
           <div class="post-avatar">${initial}</div>
-          <div class="post-name">${p.author}</div>
+          <div class="post-name">${esc(p.author)}</div>
           ${adminBadge}
         </div>
         <div class="post-date">${date}</div>
       </div>
-      <div class="post-title" id="title-${p.id}">${p.title}</div>
-      <div class="post-body collapsed" id="body-${p.id}">${p.body.replace(/\n/g,'<br>')}</div>
+      <div class="post-title" id="title-${p.id}">${esc(p.title)}</div>
+      <div class="post-body collapsed" id="body-${p.id}">${esc(p.body).replace(/\n/g,'<br>')}</div>
       <div id="edit-form-${p.id}" style="display:none;margin-top:12px">
-        <input class="form-input" id="edit-title-${p.id}" value="${p.title.replace(/"/g,'&quot;')}" style="margin-bottom:8px">
-        <textarea class="form-textarea" id="edit-body-${p.id}" rows="4" style="margin-bottom:8px">${p.body}</textarea>
+        <input class="form-input" id="edit-title-${p.id}" value="${esc(p.title)}" style="margin-bottom:8px">
+        <textarea class="form-textarea" id="edit-body-${p.id}" rows="4" style="margin-bottom:8px">${esc(p.body)}</textarea>
         <div style="display:flex;gap:8px;justify-content:flex-end">
           <button class="cancel-btn" onclick="cancelEdit(${p.id})">취소</button>
           <button class="submit-btn" onclick="saveEdit(${p.id})">✝ 수정완료</button>
@@ -672,8 +695,8 @@ function renderPosts(type, posts) {
         <span class="post-tag ${tagClass}">${tagText}</span>
         <div class="post-actions">
           <button class="more-btn" onclick="toggleMore(${p.id})">더보기</button>
-          <button class="like-btn ${p.likedBy&&p.likedBy.includes(currentUser?.email)?'liked':''}" onclick="toggleLike(${p.id})">
-            🙏 ${p.likes||0}
+          <button class="like-btn ${p.liked?'liked':''}" onclick="toggleLike(${p.id})">
+            🙏 ${Number(p.likes)||0}
           </button>
           ${canEdit ? `<button class="more-btn" onclick="openEdit(${p.id})">✏ 수정</button>` : ''}
           ${canDel ? `<button class="del-btn" onclick="deletePost(${p.id})">삭제</button>` : ''}
@@ -697,13 +720,13 @@ function renderLetters(posts) {
   }
 
   container.innerHTML = all.map((p, i) => {
-    const date = p.extra || new Date(p.date).toLocaleDateString('ko-KR');
-    const preview = p.body.substring(0, 120) + (p.body.length > 120 ? '...' : '');
+    const date = esc(p.extra) || new Date(p.date).toLocaleDateString('ko-KR');
+    const preview = esc(p.body.substring(0, 120)) + (p.body.length > 120 ? '...' : '');
     const canDel = currentUser?.isAdmin;
     return `
     <div class="letter-card">
       <div class="letter-num">Vol.${all.length - i} · ${date}</div>
-      <div class="letter-title">${p.title}</div>
+      <div class="letter-title">${esc(p.title)}</div>
       <div class="letter-preview">${preview}</div>
       <div class="letter-meta">
         <span class="letter-date">✝ Daniel Joung 목사</span>
@@ -725,16 +748,10 @@ async function toggleLike(id) {
   if (!currentUser) { openLogin(); return; }
   const post = postsCache.find(p => p.id === id);
   if (!post) return;
-  post.likedBy = post.likedBy || [];
-  const liked = post.likedBy.includes(currentUser.email);
-  if (liked) {
-    post.likedBy = post.likedBy.filter(e => e !== currentUser.email);
-    post.likes = Math.max(0, (post.likes||1) - 1);
-  } else {
-    post.likedBy.push(currentUser.email);
-    post.likes = (post.likes||0) + 1;
-  }
-  await savePosts_like(id, currentUser.email, liked ? 'unlike' : 'like');
+  const liked = !!post.liked;
+  post.liked = !liked;
+  post.likes = Math.max(0, (Number(post.likes)||0) + (liked ? -1 : 1));
+  await savePosts_like(id, liked ? 'unlike' : 'like');
   renderPosts('meditation', postsCache);
   renderPosts('writing', postsCache);
   renderLetters(postsCache);
@@ -756,21 +773,18 @@ async function saveEdit(id) {
   if (!newTitle) { alert('제목을 입력해 주세요'); return; }
   if (!newBody)  { alert('내용을 입력해 주세요'); return; }
   try {
-    const res = await fetch(GS_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'editPost', id, title: newTitle, body: newBody })
-    });
-    const result = await res.json();
+    const result = await api({ action: 'editPost', id, title: newTitle, body: newBody });
     if (result.ok) {
       await renderAll();
       alert('✝ 수정되었습니다!');
-    } else { alert('수정 실패. 다시 시도해 주세요'); }
+    } else { alert(apiError(result)); }
   } catch(e) { alert('오류가 발생했습니다'); }
 }
 
 async function deletePost(id) {
   if (!confirm('이 글을 삭제하시겠습니까?')) return;
-  await savePosts_delete(id);
+  const result = await savePosts_delete(id);
+  if (!result.ok) { alert(apiError(result)); return; }
   postsCache = postsCache.filter(p => p.id !== id);
   renderPosts('meditation', postsCache);
   renderPosts('writing', postsCache);
@@ -781,7 +795,7 @@ function openLetter(id) {
   const post = postsCache.find(p => p.id === id);
   if (!post) return;
   document.getElementById('letterModalTitle').textContent = post.title;
-  document.getElementById('letterModalBody').innerHTML = post.body.replace(/\n/g,'<br>');
+  document.getElementById('letterModalBody').innerHTML = esc(post.body).replace(/\n/g,'<br>');
   document.getElementById('letterOverlay').classList.add('open');
 }
 window.closeLetterFull = function closeLetterFull()  { document.getElementById('letterOverlay').classList.remove('open'); }

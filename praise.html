@@ -787,7 +787,7 @@ SNS엔 다들 행복해 보여
 </div><!-- /content -->
 
 <script>
-const ADMIN_PW='joungmin2025', YT_KEY='jm_yt_praise';
+const YT_KEY='jm_yt_praise';
 let isAdmin=false, curNature=null;
 
 /* TABS */
@@ -926,11 +926,11 @@ async function renderYt() {
   if (!vids.length) { list.innerHTML=''; empty.style.display='block'; wrap.style.display='none'; return; }
   empty.style.display = 'none'; wrap.style.display = 'block';
   if (document.getElementById('yt-player').src === 'about:blank') playYt(vids[0], 0);
-  list.innerHTML = vids.map((v, i) => `<div class="yt-item" id="yi-${i}" onclick="playYt(${JSON.stringify(v).replace(/"/g,'&quot;')},${i})"><div class="yt-ph">🎵</div><div style="flex:1;min-width:0"><div style="font-family:var(--font-s);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px">${v.title}</div><div style="font-family:var(--font-c);font-size:8px;letter-spacing:2px;opacity:.3;text-transform:uppercase">${v.date?new Date(v.date).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}):''}</div></div><div class="yt-play">▶</div>${isAdmin?`<button onclick="event.preventDefault();event.stopPropagation();delYt('${v.rowId}')" style="background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.15);border-radius:4px;padding:4px 8px;color:var(--red);font-size:11px;margin-left:4px">✕</button>`:''}</div>`).join('');
+  list.innerHTML = vids.map((v, i) => `<div class="yt-item" id="yi-${i}" onclick="playYt(${esc(JSON.stringify(v))},${i})"><div class="yt-ph">🎵</div><div style="flex:1;min-width:0"><div style="font-family:var(--font-s);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px">${esc(v.title)}</div><div style="font-family:var(--font-c);font-size:8px;letter-spacing:2px;opacity:.3;text-transform:uppercase">${v.date?new Date(v.date).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}):''}</div></div><div class="yt-play">▶</div>${isAdmin?`<button onclick="event.preventDefault();event.stopPropagation();delYt(${esc(JSON.stringify(v.rowId))})" style="background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.15);border-radius:4px;padding:4px 8px;color:var(--red);font-size:11px;margin-left:4px">✕</button>`:''}</div>`).join('');
 }
 
 function playYt(v, idx) {
-  document.getElementById('yt-player').src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
+  document.getElementById('yt-player').src = `https://www.youtube.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0`;
   document.getElementById('yt-title').textContent = v.title;
   document.querySelectorAll('.yt-item').forEach(el => el.classList.remove('active'));
   document.getElementById('yi-' + idx)?.classList.add('active');
@@ -966,8 +966,16 @@ async function delYt(rowId) {
 }
 
 function toggleMgr() { const a=document.getElementById('mgr-pw'); a.style.display=a.style.display==='none'?'block':'none'; }
-function checkPw() {
-  if (document.getElementById('pw-input').value === ADMIN_PW) {
+// 비밀번호는 서버(Apps Script)에서만 확인합니다
+async function checkAdminPassword(password) {
+  try {
+    const res = await fetch('https://script.google.com/macros/s/AKfycbyrVvTToA12EsXS-jNFiVgTZNO2NH6awwtX_4Hk_VuFWrEu1xGwFvITlxUU3pIFz6Xi7w/exec', { method: 'POST', body: JSON.stringify({ action: 'adminLogin', password }) });
+    return (await res.json()).ok === true;
+  } catch(e) { return false; }
+}
+const esc = s => String(s ?? '').replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
+async function checkPw() {
+  if (await checkAdminPassword(document.getElementById('pw-input').value)) {
     isAdmin=true; document.getElementById('admin-box').classList.add('show');
     document.getElementById('mgr-area').style.display='none'; renderYt();
   } else { alert('비밀번호가 틀렸습니다'); document.getElementById('pw-input').value=''; }
