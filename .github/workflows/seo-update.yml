@@ -1,0 +1,59 @@
+name: 새 설교 검색 등록
+
+on:
+  push:
+    branches: [main]
+    paths: ['sermon-*.html', 'sermons.html', 'worship.html', '.github/scripts/seo_update.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: seo-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.html
+            /*.xml
+            /*.txt
+            /.github/
+
+      - name: 사이트맵, RSS, 말씀 목록 갱신
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 .github/scripts/seo_update.py
+            git add -A .
+            if git diff --cached --quiet; then echo '바뀐 것 없음'; exit 0; fi
+            git commit -qm '새 설교 검색 정보 자동 갱신'
+            if git push -q origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+
+      - name: 네이버에 새 주소 알리기
+        run: |
+          python3 .github/scripts/seo_update.py notify
+          git add -A .github
+          git diff --cached --quiet && exit 0
+          git commit -qm '네이버 알림 기록'
+          git pull -q --rebase origin main && git push -q origin HEAD:main
