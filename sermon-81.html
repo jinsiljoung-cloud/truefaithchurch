@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일어나 먹으라 — 바른믿음교회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1622;--navy2:#0F1D2E;--gold:#C9A84C;--gold-l:#E8C96A;--gold-p:#F0DFAA;--sky:#6BAED6;--sky-l:#9ECAE1;--sky-p:#DEEBF7;--sage:#7A9E7E;--cream:#F5EDD6;--border:rgba(201,168,76,0.14);--font-s:'Noto Serif KR',serif;--font-c:'Cinzel',serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:var(--font-s);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.4}
+a{color:inherit;text-decoration:none}
+
+.nav{position:sticky;top:0;z-index:200;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,22,34,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-s);font-size:17px;font-weight:700;letter-spacing:4px}
+.nav-back{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--cream);opacity:.5;text-transform:uppercase;padding:8px 16px;border:1px solid var(--border);border-radius:2px;transition:all .3s}
+.nav-back:hover{opacity:.9}
+
+.hero{padding:70px 32px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(107,174,214,.08) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:6px 18px;border-radius:20px;text-transform:uppercase;margin-bottom:28px;background:rgba(107,174,214,.1);border:1px solid rgba(107,174,214,.25);color:var(--sky)}
+.hero-title{font-family:var(--font-s);font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.5;color:var(--cream);margin-bottom:16px}
+.hero-subtitle{font-size:14px;font-weight:300;color:var(--gold-p);opacity:.7;line-height:2;margin-bottom:36px}
+.hero-verse-block{max-width:620px;margin:0 auto;padding:28px 36px;background:rgba(107,174,214,.06);border:1px solid rgba(107,174,214,.18);border-radius:12px}
+.hero-verse{font-style:italic;font-size:16px;line-height:2.1;color:var(--sky-p);opacity:.9;margin-bottom:12px}
+.hero-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sky);opacity:.7;text-transform:uppercase}
+
+.content{max-width:760px;margin:0 auto;padding:0 32px 80px}
+
+.section{margin-bottom:56px}
+.section-num{font-family:var(--font-c);font-size:10px;letter-spacing:4px;color:var(--sky);opacity:.6;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:var(--font-s);font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.6}
+.section-verse{font-style:italic;font-size:13px;color:var(--sky-p);opacity:.75;margin-bottom:22px;line-height:2;padding-left:16px;border-left:2px solid rgba(107,174,214,.3)}
+.section-body{font-size:15px;font-weight:300;line-height:2.6;color:var(--cream);opacity:.82}
+.section-body p{margin-bottom:18px}
+.section-body p:last-child{margin-bottom:0}
+
+.story-box{background:rgba(107,174,214,.06);border:1px solid rgba(107,174,214,.18);border-radius:10px;padding:24px 28px;margin:24px 0;position:relative}
+.story-box::before{content:'✦';position:absolute;top:-10px;left:24px;background:var(--navy);padding:0 8px;font-size:12px;color:var(--sky);opacity:.6}
+.story-text{font-size:14px;font-style:italic;line-height:2.4;color:var(--cream);opacity:.75}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(107,174,214,.2),transparent);margin:48px 0}
+
+.decision-box{background:rgba(107,174,214,.08);border:1px solid rgba(107,174,214,.22);border-radius:12px;padding:32px;text-align:center;margin-bottom:48px}
+.decision-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sky);opacity:.7;text-transform:uppercase;margin-bottom:16px}
+.decision-text{font-size:16px;font-weight:400;line-height:2.2;color:var(--cream);opacity:.85}
+
+.closing-verse{text-align:center;padding:36px 24px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;margin-bottom:48px}
+.closing-quote{font-style:italic;font-size:17px;line-height:2.2;color:var(--gold-p);opacity:.9;margin-bottom:12px}
+.closing-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.6;text-transform:uppercase}
+
+.footer-amen{text-align:center;font-family:var(--font-c);font-size:11px;letter-spacing:5px;color:var(--cream);opacity:.3;text-transform:uppercase;margin-bottom:48px}
+
+.audio-wrap{background:rgba(107,174,214,.06);border:1px solid rgba(107,174,214,.2);border-radius:12px;padding:28px;text-align:center;margin-bottom:48px}
+.audio-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sky);opacity:.6;text-transform:uppercase;margin-bottom:16px}
+audio{width:100%;max-width:500px;border-radius:8px;outline:none}
+
+.footer-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:48px}
+.fn-btn{font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:12px 24px;border:1px solid var(--border);border-radius:4px;color:var(--cream);opacity:.5;text-transform:uppercase;transition:all .3s}
+.fn-btn:hover{opacity:.9;border-color:rgba(107,174,214,.4)}
+.fn-btn.primary{background:rgba(107,174,214,.1);border-color:rgba(107,174,214,.3);color:var(--sky);opacity:.9}
+
+@media(max-width:600px){
+  .nav{padding:0 16px}.hero{padding:50px 16px 36px}.content{padding:0 16px 60px}
+  .hero-verse-block{padding:20px}.section-body{font-size:14px}.story-box{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">✝ 바른믿음교회</div>
+  <a href="/sermons.html" class="nav-back">← 말씀 목록</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">☀️ 주일 아침 · 2026년 12월 27일 주일</div>
+  <h1 class="hero-title">일어나 먹으라</h1>
+  <p class="hero-subtitle">열왕기상 19:4–8 — 지치고 무너진 엘리야를 어루만지시고 먹이셔서 갈 길을 끝까지 가게 하시는 하나님</p>
+  <div class="hero-verse-block">
+    <p class="hero-verse">"여호와의 천사가 또 다시 와서 어루만지며 이르되 일어나 먹으라 네가 갈 길을 다 가지 못할까 하노라"</p>
+    <p class="hero-ref">열왕기상 19:7</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <p class="section-num">Part 01</p>
+    <h2 class="section-title">무너진 자를 먼저 어루만지시는 하나님</h2>
+    <p class="section-verse">"자기는 광야로 들어가 하룻길쯤 가서 한 로뎀나무 아래에 앉아서 자기가 죽기를 원하여 이르되 여호와여 넉넉하오니 지금 내 생명을 거두시옵소서" — 열왕기상 19:4</p>
+    <div class="section-body">
+      <p>아침에 눈을 떴는데 일어나기가 너무 싫은 날이 있습니다. 열심히 살아왔는데 남은 것은 지친 몸과 텅 빈 마음뿐이라고 느껴질 때, 직장과 학교와 가정에서 최선을 다했는데 아무도 알아주지 않을 때, 우리는 속으로 말합니다. <em>이제 그만하고 싶다. 더는 못 하겠다.</em> 신앙이 깊다고 지치지 않는 것이 아닙니다. 하나님의 일에 앞장서 온 사람일수록 더 깊은 탈진을 경험하기도 합니다.</p>
+      <p>엘리야가 그랬습니다. 갈멜산에서 바알 선지자 450명과 홀로 맞서 하늘에서 불을 내리게 했고, 삼 년 반 가물던 땅에 큰 비를 내리게 한 그의 인생 최고의 순간이었습니다. 그런데 바로 그 직후 이세벨의 위협 한마디에 두려워 도망쳤습니다. 사환마저 남겨 두고 혼자 광야로 들어가 로뎀나무 아래에서 죽기를 구합니다. 육체적으로 지치고, 감정적으로 무너지고, 스스로를 실패자라 정죄하던 그 자리였습니다.</p>
+      <p>바로 그 로뎀나무 아래로 하나님이 찾아오십니다. 사명을 버리고 도망친 사람이니 얼마든지 책망하실 수 있었습니다. 그러나 하나님은 천사를 보내 잠든 엘리야를 <strong>어루만지시고</strong>, 머리맡에 숯불에 구운 떡과 물 한 병을 준비해 두셨습니다. 지친 종에게 제일 먼저 주신 것은 설교가 아니라 따뜻한 떡 한 덩이와 시원한 물 한 병이었습니다. 그가 먹고 다시 누워 잠들었을 때에도 두 번째로 찾아와 또 어루만지셨습니다. 우리 하나님은 우리가 일어설 때까지 몇 번이고 다시 찾아오시는 분입니다.</p>
+      <p>이 장면에서 우리는 예수님을 떠올립니다. 요한복음 21장에서 주님을 세 번 부인하고 실패감에 고기잡이로 돌아간 베드로에게 부활하신 주님이 찾아오셨습니다. 육지에 올라 보니 숯불이 있고 그 위에 생선과 떡이 놓여 있었습니다. 로뎀나무 아래의 숯불과 디베랴 바닷가의 숯불이 겹쳐 보입니다. 주님은 정죄하러 오지 않으시고 먼저 숯불을 피우시고 "와서 조반을 먹으라" 하셨습니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">고등학생 아들이 시험을 크게 망치고 밤늦게 들어와 말없이 방문을 닫았습니다. 어머니는 하고 싶은 말이 많았지만 아무 말도 하지 않고 따뜻한 국 한 그릇을 끓여 방문 앞에 두었습니다.<br><br>
+      다음 날 아침, 아들이 빈 그릇을 들고 나와 말했습니다.<br><br>
+      <em>"엄마, 어제 그 국 먹고 다시 힘이 났어요."</em><br><br>
+      꾸중 한마디보다 따뜻한 국 한 그릇이 아들을 일으켜 세운 것입니다. 하나님이 우리를 그렇게 대하십니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 02</p>
+    <h2 class="section-title">갈 길을 끝까지 가게 하시는 하나님</h2>
+    <p class="section-verse">"이에 일어나 먹고 마시고 그 음식물의 힘을 의지하여 사십 주 사십 야를 가서 하나님의 산 호렙에 이르니라" — 열왕기상 19:8</p>
+    <div class="section-body">
+      <p>하나님의 말씀은 "일어나 먹으라"에서 끝나지 않습니다. <em>"네가 갈 길을 다 가지 못할까 하노라."</em> 엘리야는 이제 다 끝났다고 마침표를 찍었는데 하나님은 아직 마침표를 찍지 않으셨습니다. 그리고 그 길이 엘리야에게 벅차다는 것도 아셨습니다. 왜 이것밖에 못 하느냐고 다그치지 않으시고 "네 힘으로는 다 갈 수 없으니 내가 주는 것을 먹고 가라" 하셨습니다. 길을 맡기시는 하나님은 그 길을 갈 힘도 함께 주십니다.</p>
+      <p>조금 전까지 일어날 힘도 없던 사람이 밤낮 사십 일을 걸었습니다. 그가 강해서가 아니라 성경은 "그 음식물의 힘을 의지하여" 걸었다고 말합니다. 도착한 호렙은 하나님이 모세를 부르시고 언약을 맺으신 산입니다. 하나님은 지친 종을 말씀의 자리로 이끄시고, 세미한 소리로 만나 주시고, 새 사명을 맡기시고, 나만 홀로 남았다고 탄식하던 그에게 바알에게 무릎 꿇지 않은 칠천 명이 있음을 알려 주셨습니다.</p>
+      <p>우리에게는 엘리야가 먹은 떡보다 더 크고 온전한 양식이 있습니다. 예수님은 "나는 하늘에서 내려온 살아 있는 떡이니 사람이 이 떡을 먹으면 영생하리라" 하셨습니다. 주님은 우리가 도무지 갈 수 없는 길, 죄의 값을 치르는 십자가의 길을 끝까지 걸으셨고 부활하셔서 지금도 성령으로 우리와 함께 걸으십니다. 우리가 끝까지 갈 수 있는 것은 우리 의지가 강해서가 아니라 <strong>끝까지 가신 주님이 우리를 붙들고 계시기 때문</strong>입니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">먼 산길을 걷던 어린 딸이 중간에 주저앉아 말합니다. "아빠, 나 더는 못 가겠어요."<br><br>
+      아버지는 딸 곁에 함께 앉아 물을 먹이고 간식을 꺼내 주고 신발 끈을 다시 묶어 줍니다. 그리고 손을 내밀며 말합니다.<br><br>
+      <em>"이제 아빠 손 잡고 가자."</em><br><br>
+      산이 낮아진 것도, 길이 짧아진 것도 아닌데 아이는 다시 일어납니다. 손을 잡아 주는 아버지가 곁에 있기 때문입니다.</p>
+    </div>
+    <div class="section-body">
+      <p>예배를 드리고 돌아가도 병원 갈 날짜도, 갚아야 할 돈도, 풀리지 않은 관계도 그대로일 수 있습니다. 그러나 이제는 혼자 걷는 길이 아닙니다. "오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요 달음박질하여도 곤비하지 아니하겠고 걸어가도 피곤하지 아니하리로다." 이사야 40장입니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 03</p>
+    <h2 class="section-title">받아먹고, 건네는 사람으로</h2>
+    <p class="section-verse">"사람이 떡으로만 살 것이 아니요 하나님의 입으로부터 나오는 모든 말씀으로 살 것이라" — 마태복음 4:4</p>
+    <div class="section-body">
+      <p>천사가 엘리야에게 한 말은 단순했습니다. 일어나라, 그리고 먹으라. 하나님이 음식을 준비해 주셨고 엘리야는 일어나 먹었습니다. 은혜는 이미 머리맡에 놓여 있고, 우리가 할 일은 그 은혜를 받아먹는 것입니다. 무엇보다 날마다 말씀을 먹어야 합니다. 몸이 배고픈 것은 금방 알지만 영혼이 배고픈 것은 모르고 지나갑니다. 자꾸 짜증이 나고, 작은 말에도 무너지고, 기도가 나오지 않는다면 내 영혼이 굶고 있는 것은 아닌지 돌아보아야 합니다.</p>
+      <p>학교와 진로 앞에서 마음이 무거운 자녀와 청년들, 남보다 늦은 것 같아도 여러분의 길은 끝나지 않았습니다. 쉼 없이 달려온 부모님 세대, 잠시 멈추어 주님 앞에 앉는 시간은 낭비가 아닙니다. 이제 할 일이 없다고 하시는 어르신들, 하나님이 오늘도 숨을 주셨다면 아직 걸어갈 길이 있고 자녀와 교회를 위한 기도가 얼마나 귀한 사명인지 모릅니다.</p>
+      <p>또한 우리는 누군가에게 떡과 물을 건네는 사람이 되어야 합니다. 하나님은 천사를 보내 엘리야를 어루만지셨고, 오늘은 우리의 손을 통해 지친 한 사람을 어루만지기 원하십니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">홀로 지내시는 권사님이 몸이 아파 여러 주 예배에 나오지 못하셨습니다. 어느 날 교회 청년이 죽 한 그릇을 들고 찾아갔습니다. 말주변이 없어 그저 곁에 앉아 있다가 짧게 기도하고 돌아왔습니다. 청년은 별로 해 드린 것이 없다고 생각했습니다.<br><br>
+      그러나 권사님은 그날 밤 이렇게 기도하셨습니다.<br><br>
+      <em>"하나님, 저를 잊지 않으셨군요."</em></p>
+    </div>
+    <div class="section-body">
+      <p>죽 한 그릇, 전화 한 통, 짧은 기도 한마디가 누군가에게는 로뎀나무 아래의 떡이 됩니다. 오늘 말씀을 한 문장으로 정리하면 이렇습니다. <strong>하나님은 지친 우리를 버리지 않으시고 먹이시고 일으키셔서 맡기신 길을 끝까지 가게 하시는 분입니다.</strong></p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="decision-box">
+    <p class="decision-label">✦ 이번 주 결단</p>
+    <p class="decision-text">하루를 시작할 때 휴대전화를 보기 전에 먼저 성경을 펴십시오.<br>단 10분, 한 구절이라도 천천히 읽고<br>"주님, 오늘 갈 힘을 주옵소서" 기도하고 일어나십시오.</p>
+  </div>
+
+  <div class="closing-verse">
+    <p class="closing-quote">"오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요"</p>
+    <p class="closing-ref">이사야 40:31</p>
+  </div>
+
+  <p class="footer-amen">Slowly · Righteously · Together · Amen</p>
+
+  <div class="audio-wrap">
+    <p class="audio-label">🎵 설교 듣기</p>
+    <audio id="audio" src="2026_12_27.mp3" preload="auto" controls></audio>
+  </div>
+
+  <div class="footer-nav">
+    <a href="/sermon-80.html" class="fn-btn">← 이전 말씀</a>
+    <a href="/worship.html" class="fn-btn primary">✝ 10분 예배</a>
+    <a href="/sermons.html" class="fn-btn">말씀 목록 →</a>
+  </div>
+
+</div>
+</body>
+</html>
