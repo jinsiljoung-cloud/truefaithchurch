@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>끝까지 찾으시는 아버지 — 바른믿음교회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1622;--navy2:#0F1D2E;--gold:#C9A84C;--gold-l:#E8C96A;--gold-p:#F0DFAA;--sage:#7A9E7E;--sage-l:#9FC9A3;--sage-p:#D4EDD6;--cream:#F5EDD6;--border:rgba(201,168,76,0.14);--font-s:'Noto Serif KR',serif;--font-c:'Cinzel',serif}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:var(--font-s);overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.4}
+a{color:inherit;text-decoration:none}
+
+.nav{position:sticky;top:0;z-index:200;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,22,34,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-s);font-size:17px;font-weight:700;letter-spacing:4px}
+.nav-back{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--cream);opacity:.5;text-transform:uppercase;padding:8px 16px;border:1px solid var(--border);border-radius:2px;transition:all .3s}
+.nav-back:hover{opacity:.9}
+
+.hero{padding:70px 32px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(122,158,126,.08) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:6px 18px;border-radius:20px;text-transform:uppercase;margin-bottom:28px;background:rgba(122,158,126,.1);border:1px solid rgba(122,158,126,.25);color:var(--sage)}
+.hero-title{font-family:var(--font-s);font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.5;color:var(--cream);margin-bottom:16px}
+.hero-subtitle{font-size:14px;font-weight:300;color:var(--gold-p);opacity:.7;line-height:2;margin-bottom:36px}
+.hero-verse-block{max-width:620px;margin:0 auto;padding:28px 36px;background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:12px}
+.hero-verse{font-style:italic;font-size:16px;line-height:2.1;color:var(--sage-p);opacity:.9;margin-bottom:12px}
+.hero-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase}
+
+.content{max-width:760px;margin:0 auto;padding:0 32px 80px}
+
+.section{margin-bottom:56px}
+.section-num{font-family:var(--font-c);font-size:10px;letter-spacing:4px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:var(--font-s);font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;line-height:1.6}
+.section-verse{font-style:italic;font-size:13px;color:var(--sage-p);opacity:.75;margin-bottom:22px;line-height:2;padding-left:16px;border-left:2px solid rgba(122,158,126,.3)}
+.section-body{font-size:15px;font-weight:300;line-height:2.6;color:var(--cream);opacity:.82}
+.section-body p{margin-bottom:18px}
+.section-body p:last-child{margin-bottom:0}
+
+.story-box{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.18);border-radius:10px;padding:24px 28px;margin:24px 0;position:relative}
+.story-box::before{content:'✦';position:absolute;top:-10px;left:24px;background:var(--navy);padding:0 8px;font-size:12px;color:var(--sage);opacity:.6}
+.story-text{font-size:14px;font-style:italic;line-height:2.4;color:var(--cream);opacity:.75}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(122,158,126,.2),transparent);margin:48px 0}
+
+.decision-box{background:rgba(122,158,126,.08);border:1px solid rgba(122,158,126,.22);border-radius:12px;padding:32px;text-align:center;margin-bottom:48px}
+.decision-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.7;text-transform:uppercase;margin-bottom:16px}
+.decision-text{font-size:16px;font-weight:400;line-height:2.2;color:var(--cream);opacity:.85}
+
+.closing-verse{text-align:center;padding:36px 24px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;margin-bottom:48px}
+.closing-quote{font-style:italic;font-size:17px;line-height:2.2;color:var(--gold-p);opacity:.9;margin-bottom:12px}
+.closing-ref{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.6;text-transform:uppercase}
+
+.footer-amen{text-align:center;font-family:var(--font-c);font-size:11px;letter-spacing:5px;color:var(--cream);opacity:.3;text-transform:uppercase;margin-bottom:48px}
+
+.audio-wrap{background:rgba(122,158,126,.06);border:1px solid rgba(122,158,126,.2);border-radius:12px;padding:28px;text-align:center;margin-bottom:48px}
+.audio-label{font-family:var(--font-c);font-size:9px;letter-spacing:3px;color:var(--sage);opacity:.6;text-transform:uppercase;margin-bottom:16px}
+audio{width:100%;max-width:500px;border-radius:8px;outline:none}
+
+.footer-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:48px}
+.fn-btn{font-family:var(--font-c);font-size:9px;letter-spacing:3px;padding:12px 24px;border:1px solid var(--border);border-radius:4px;color:var(--cream);opacity:.5;text-transform:uppercase;transition:all .3s}
+.fn-btn:hover{opacity:.9;border-color:rgba(122,158,126,.4)}
+.fn-btn.primary{background:rgba(122,158,126,.1);border-color:rgba(122,158,126,.3);color:var(--sage);opacity:.9}
+
+@media(max-width:600px){
+  .nav{padding:0 16px}.hero{padding:50px 16px 36px}.content{padding:0 16px 60px}
+  .hero-verse-block{padding:20px}.section-body{font-size:14px}.story-box{padding:18px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">✝ 바른믿음교회</div>
+  <a href="/sermons.html" class="nav-back">← 말씀 목록</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">🌙 수요 저녁 · 2026년 12월 30일 수요일</div>
+  <h1 class="hero-title">끝까지 찾으시는 아버지</h1>
+  <p class="hero-subtitle">누가복음 15장 — 잃은 양과 잃은 동전, 잃은 아들을 포기하지 않고 끝까지 찾으시는 하나님</p>
+  <div class="hero-verse-block">
+    <p class="hero-verse">"인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라"</p>
+    <p class="hero-ref">누가복음 19:10</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <p class="section-num">Part 01</p>
+    <h2 class="section-title">잃은 양 한 마리를 끝까지 찾으시는 하나님</h2>
+    <p class="section-verse">"너희 중에 어떤 사람이 양 백 마리가 있는데 그 중의 하나를 잃으면 아흔아홉 마리를 들에 두고 그 잃은 것을 찾아내기까지 찾아다니지 아니하겠느냐" — 누가복음 15:4</p>
+    <div class="section-body">
+      <p>누가복음 15장은 세리와 죄인들이 예수님의 말씀을 들으려고 가까이 나아오던 자리에서 시작됩니다. 바리새인과 서기관들은 "이 사람이 죄인을 영접하고 음식을 같이 먹는다"며 수군거렸습니다. 당시에 한 상에서 음식을 나눈다는 것은 "당신은 나의 사람입니다" 하고 받아들이는 깊은 사귐의 표시였습니다. 그들은 비난하려고 한 말이었지만, 이 말이야말로 우리에게는 가장 복된 소식입니다. 예수님은 죄인을 영접하시는 분입니다.</p>
+      <p>예수님은 수군거리는 사람들에게 세 가지 비유를 들려주십니다. 잃어버린 것은 서로 다르지만 세 이야기에는 같은 마음이 흐릅니다. 잃어버린 자를 향한 아버지의 마음입니다. 첫 번째 이야기에서 목자에게 그 양은 백분의 일이 아니라 하나밖에 없는 내 양입니다. 양은 길을 잃으면 스스로 집을 찾아오기 어렵고, 맹수를 만나도 자기를 지킬 힘이 없습니다. 그러므로 잃은 양의 소망은 양에게 있지 않고 오직 찾아 나선 목자에게 있습니다.</p>
+      <p>"찾아내기까지"라는 말씀을 붙드십시오. 해가 질 때까지가 아니고, 지칠 때까지도 아닙니다. 찾아낼 때까지입니다. 그리고 양을 찾았을 때 목자는 다그치지 않고 즐거워하며 어깨에 멥니다. 네 발로 걸어오라고 하지 않고 그 무게를 대신 짊어집니다. 우리의 선한 목자 예수님은 양들을 위하여 목숨을 버리셨습니다. 우리를 찾으시는 그 길의 끝에 십자가가 있었지만 주님은 돌아서지 않으셨습니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">자녀가 부모와 크게 다투고 집을 나갔습니다. 밤이 깊도록 전화도 받지 않았습니다. 어머니는 현관 불을 끄지 못하다가 결국 겉옷을 걸치고 나가 아이가 갈 만한 곳을 하나하나 찾아다녔습니다.<br><br>
+      새벽녘 놀이터 의자에 웅크린 아이를 발견했을 때 어머니의 입에서 나온 말은 꾸중이 아니었습니다.<br><br>
+      <em>"춥지, 집에 가자."</em><br><br>
+      아이는 그제야 울음을 터뜨렸습니다. 자기가 숨어 있던 그 시간 내내 어머니가 자기를 찾고 있었다는 것을 알았기 때문입니다.</p>
+    </div>
+    <div class="section-body">
+      <p>오늘 저녁 하나님을 찾을 힘조차 없다고 느끼는 분이 계십니까? 괜찮습니다. 우리가 주님을 찾기 전에 주님께서 먼저 우리를 찾고 계셨습니다. 지금 이 말씀이 마음을 두드리고 있다면 그것이 바로 목자의 음성입니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 02</p>
+    <h2 class="section-title">집 안에서 잃어버린 동전을 찾으시는 하나님</h2>
+    <p class="section-verse">"어떤 여자가 열 드라크마가 있는데 하나를 잃으면 등불을 켜고 집을 쓸며 찾아내기까지 부지런히 찾지 아니하겠느냐" — 누가복음 15:8</p>
+    <div class="section-body">
+      <p>들판에서 길을 잃은 양도 있지만 집 안에서 잃어버린 동전도 있습니다. 멀리 떠나야만 잃어버린 것이 아니라는 말씀입니다. 한 드라크마는 노동자의 하루 품삯쯤 되는 돈이었습니다. 부자에게는 대수롭지 않았을지 몰라도 이 여인에게는 포기할 수 없는 하나였습니다. 아직 아홉이 남았다고 말하지 않고, 등불을 켜고 허리를 굽혀 구석구석 먼지를 쓸어 냈습니다.</p>
+      <p>동전은 양과 다릅니다. 양은 길을 잃으면 울기라도 하지만 동전은 소리를 내지 못하고, 자기가 잃어버린 바 된 줄도 모릅니다. 집 안에 있지만 주인의 손에서는 떠나 있습니다. 예배의 자리에는 앉아 있는데 마음은 식어 버린 사람, 찬송은 부르는데 기쁨이 사라진 사람, 아무에게도 말하지 못한 채 신앙의 구석으로 굴러 들어가 버린 사람이 바로 우리의 모습일 수 있습니다.</p>
+      <p>먼지가 묻었다고 동전의 가치가 사라지지 않습니다. 구석에 떨어졌다고 주인이 바뀌지도 않습니다. 하나님의 형상대로 지음받은 우리는 넘어지고 더러워진 자리에서도 여전히 하나님이 찾으시는 귀한 존재입니다. 예수님은 "나는 세상의 빛이니 나를 따르는 자는 어둠에 다니지 아니하고 생명의 빛을 얻으리라"고 하셨습니다. 그 빛은 우리의 먼지를 드러내어 망신을 주려는 빛이 아니라, 십자가의 보혈로 씻어 다시 하나님의 손에 올려 드리려는 사랑의 빛입니다. 말씀의 빛이 마음의 어두운 곳을 비출 때 숨지 마십시오.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">어느 할머니가 결혼반지를 잃어버리셨습니다. 오래 끼어 닳고 빛바랜 반지였습니다. 자녀들은 새것을 사 드리겠다고 했지만 할머니는 손전등을 들고 장롱 밑을 비추며 밤늦도록 찾으셨습니다.<br><br>
+      마침내 먼지 속에서 반지를 찾아 옷자락에 닦으며 눈물을 글썽이셨습니다. 반지가 반짝여서가 아니었습니다.<br><br>
+      <em>"내 것이니까. 세상에 하나뿐이니까."</em></p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <p class="section-num">Part 03</p>
+    <h2 class="section-title">돌아오는 자를 달려가 안으시는 아버지</h2>
+    <p class="section-verse">"아직도 거리가 먼데 아버지가 그를 보고 측은히 여겨 달려가 목을 안고 입을 맞추니" — 누가복음 15:20</p>
+    <div class="section-body">
+      <p>둘째 아들은 아버지의 재산을 미리 받아 먼 나라로 떠났고, 모든 것을 허비한 끝에 돼지가 먹는 쥐엄 열매로라도 배를 채우고 싶은 처지가 되었습니다. 그제야 아버지의 집을 떠올리고 품꾼으로라도 써 달라고 말할 작정으로 길을 나섭니다. 그때 아버지는 아직도 거리가 먼데 먼저 보고 달려가 목을 안고 입을 맞추셨습니다. 아들이 몸을 씻고 온 것도, 빚을 다 갚고 온 것도 아닙니다. 돼지 냄새가 나는 그대로 돌아왔는데 아버지가 먼저 달려가 안아 주셨습니다.</p>
+      <p>그러니 돌아갈 자격을 만들려고 애쓰지 마십시오. 형편이 나아지면, 부끄러운 습관을 다 고치면 돌아가겠다고 미루지 마십시오. 고쳐서 돌아가는 것이 아니라 돌아가서 아버지의 품에서 고침을 받는 것입니다.</p>
+      <p>이 집에는 또 한 아들이 있었습니다. 맏아들은 집을 떠난 적이 없었지만 동생을 위한 잔치에 화가 나서 들어가려 하지 않았습니다. 아버지는 그 아들에게도 나와서 권하셨습니다. 몸은 집에 있어도 마음이 멀어진 아들까지 아버지는 똑같이 찾으신 것입니다. 하나님께는 들판의 양도, 집 안의 동전도, 먼 나라의 아들도 결코 포기할 수 없는 한 사람이었습니다. 그리고 그 잃어버린 자가 바로 나였습니다. 그런 나를 찾으시려고 하나님의 아들이 십자가에서 생명을 내어 주시고 다시 살아나셔서 아버지께로 가는 길을 활짝 열어 주셨습니다.</p>
+    </div>
+    <div class="story-box">
+      <p class="story-text">한 아버지와 아들이 사소한 말다툼 끝에 몇 해 동안 연락을 끊고 지냈습니다. 어느 저녁, 아들이 오래 망설이다가 전화를 걸었습니다. 준비한 말은 많았는데 아버지의 첫마디에 목이 메고 말았습니다.<br><br>
+      <em>"밥은 먹었니."</em><br><br>
+      그 짧은 한마디에 몇 해 동안 쌓인 담이 무너졌습니다. 먼저 내미는 손, 먼저 건네는 말 한마디가 이렇게 사람을 살립니다.</p>
+    </div>
+    <div class="section-body">
+      <p>아버지께 용서받은 우리도 이제 그렇게 살아야 합니다. 부모님들은 방문을 닫은 자녀에게 꾸중보다 먼저 따뜻한 밥 한 끼를 건네 보십시오. 청년들과 자녀들은 힘들 때 혼자 숨지 말고 하나님께 있는 그대로 기도하십시오. 어르신들은 믿음을 떠난 자녀와 손주의 이름을 부르며 기도하기를 멈추지 마십시오. 그리고 요즘 예배의 자리에서 보이지 않는 한 사람에게 왜 안 나오느냐고 따지지 말고 <strong>"보고 싶었다"</strong>고 말해 주십시오. 그 한마디가 누군가에게는 아버지 집으로 돌아오는 길이 될 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+<div class="decision-box">
+    <p class="decision-label">✦ 이번 주 결단</p>
+    <p class="decision-text">잠자리에 들기 전 단 5분, 조용히 하나님 앞에 앉아<br>"하나님 아버지, 제가 돌아왔습니다"<br>하고 고백하십시오.</p>
+  </div>
+
+  <div class="closing-verse">
+    <p class="closing-quote">"인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라"</p>
+    <p class="closing-ref">누가복음 19:10</p>
+  </div>
+
+  <p class="footer-amen">Slowly · Righteously · Together · Amen</p>
+
+  <div class="audio-wrap">
+    <p class="audio-label">🎵 설교 듣기</p>
+    <audio id="audio" src="2026_12_30.mp3" preload="auto" controls></audio>
+  </div>
+
+  <div class="footer-nav">
+    <a href="/sermon-81.html" class="fn-btn">← 이전 말씀</a>
+    <a href="/worship.html" class="fn-btn primary">✝ 10분 예배</a>
+    <a href="/sermons.html" class="fn-btn">말씀 목록 →</a>
+  </div>
+
+</div>
+</body>
+</html>
